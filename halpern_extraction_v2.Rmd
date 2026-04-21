@@ -1,0 +1,2073 @@
+---
+title: "Halpern 2015 Raster Extraction & Data Quality Audit — Danovaro et al. (2025)"
+author: "Nate Geraldi"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: flatly
+    code_folding: show
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo    = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width  = 10,
+  fig.height = 6,
+  dpi     = 150
+)
+```
+
+# Overview
+
+This document audits the Global Cumulative Impact Index values reported in
+Danovaro et al. (2025) *Assessing the success of marine ecosystem restoration
+using meta-analysis* (Nature Communications 16:3062) against the source raster
+from Halpern et al. (2015, Nat. Commun. 6:7615).
+
+**Key questions:**
+
+1. Do zero-coded impact values in the Danovaro dataset reflect genuine zeros in
+   the Halpern raster, or are they data extraction errors?
+2. Are there values outside the valid range of the Halpern layer (0–15.4)?
+3. Do statistical relationships reported for cumulative impact, years since
+   restoration, and spatial extent have adequate statistical power?
+
+**Raster source:** KNB doi:10.5063/F19Z92TW — Package 5:
+*"Pressure and cumulative impacts data (2013, all 19 pressures)"*
+(This is the correct package: final cumulative scores 0–15.4)
+
+---
+
+# 1. Setup
+
+```{r libraries}
+library(terra)      # raster handling — must load before dplyr to avoid extract() conflict
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(sf)
+library(tidyterra)  # geom_spatraster for ggplot2
+library(maps)
+library(scales)
+library(pwr)        # power analysis
+```
+
+# claude set up
+cd to directory or check its right -  pwd
+type claude
+/init - run initally to create CLUADE.md, ask claude to update before next step.
+/clear to minimise token use aftre each major task
+/exit (or control c, twice) to get out of claude
+
+
+
+```{r config}
+# ── AUTOMATIC PATH DETECTION ──────────────────────────────────────────────────
+# No manual path setting needed.
+# Place this .Rmd in the same folder as dataset_PRD.xlsx and the KNB download
+# folder. The script will find everything automatically.
+#
+# Expected folder structure (all inside one parent folder):
+#   your_folder/
+#     halpern_extraction.Rmd        ← this file
+#     dataset_PRD.xlsx
+#     urn_uuid_.../                 ← KNB download (can be nested any depth)
+#       data/
+#         .../
+#           cumulative_impact_....tif
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Locate the folder containing this Rmd file
+# Works whether you knit or run interactively in RStudio
+if (rstudioapi::isAvailable()) {
+  doc_path <- rstudioapi::getSourceEditorContext()$path
+  if (is.null(doc_path) || doc_path == "") {
+    # Fallback: use the current working directory
+    base_dir <- getwd()
+    message("Could not detect Rmd path — using working directory: ", base_dir)
+  } else {
+    base_dir <- dirname(doc_path)
+  }
+} else {
+  # When knitting without RStudio (e.g. Rscript -e rmarkdown::render(...))
+  base_dir <- dirname(knitr::current_input(dir = TRUE))
+}
+
+cat(sprintf("Base directory: %s\n", base_dir))
+
+# ── Find dataset_PRD.xlsx (search base_dir recursively) ──────────────────────
+xlsx_hits <- list.files(base_dir, pattern = "dataset_PRD\\.xlsx$",
+                        recursive = TRUE, full.names = TRUE)
+
+if (length(xlsx_hits) == 0) {
+  stop("Could not find dataset_PRD.xlsx anywhere under:\n  ", base_dir,
+       "\nMake sure the file is in the same folder as this Rmd (or a subfolder).")
+}
+danovaro_xlsx <- xlsx_hits[1]
+cat(sprintf("Danovaro dataset: %s\n", danovaro_xlsx))
+
+# ── Find cumulative impact .tif (search recursively — KNB download is nested) ─
+all_tifs <- list.files(base_dir, pattern = "\\.tif$",
+                       recursive = TRUE, full.names = TRUE)
+
+cum_impact_file <- all_tifs[grepl("cumul|cum_impact|all19|total",
+                                   basename(all_tifs), ignore.case = TRUE)]
+
+if (length(cum_impact_file) == 0) {
+  cat("\nAll .tif files found under base directory:\n")
+  print(all_tifs)
+  stop(
+    "Could not auto-detect the cumulative impact .tif.\n",
+    "Found the above .tif files — if one of them IS the cumulative impact raster,\n",
+    "set cum_impact_file manually:\n",
+    "  cum_impact_file <- '", all_tifs[1], "'\n"
+  )
+}
+
+cat(sprintf("Cumulative impact raster: %s\n", basename(cum_impact_file[1])))
+if (length(cum_impact_file) > 1) {
+  message(sprintf("Multiple candidate .tif files found — using first:\n  %s",
+                  cum_impact_file[1]))
+  cat("Other candidates:\n")
+  print(cum_impact_file[-1])
+}
+
+# ── Output directory = same folder as this Rmd ────────────────────────────────
+output_dir <- base_dir
+cat(sprintf("Output directory: %s\n", output_dir))
+```
+configure world polys
+```{r world-polygons}
+# World polygons used for land check and mapping
+# Created once here — available to all subsequent chunks
+library(sf)
+
+world_sf <- st_as_sf(maps::map("world", plot = FALSE, fill = TRUE)) %>%
+  st_make_valid() %>%
+  st_transform(4326)
+
+# For mapping (geom_polygon needs data frame format)
+world <- map_data("world")
+
+# Union version for point-in-polygon test (faster as single multipolygon)
+world_sf_union <- world_sf %>% st_union()
+
+cat(sprintf("World polygons loaded: %d features\n", nrow(world_sf)))
+cat(sprintf("CRS: %s\n", st_crs(world_sf)$input))
+```
+
+---
+
+# 2. Load & Inspect Raster
+from this website https://knb.ecoinformatics.org/view/doi:10.5063/F19Z92TW
+download this file -Cumulative human impacts: pressure and cumulative impacts data (2013, all pressures) 
+use cumulative file within this
+
+```{r load-raster}
+# cum_impact_file was detected automatically in the config chunk above
+cat(sprintf("Loading: %s\n", cum_impact_file[1]))
+r <- rast(cum_impact_file[1])
+```
+
+```{r raster-properties}
+cat("=== Raster properties ===\n")
+cat(sprintf("CRS:        %s\n", crs(r, proj = TRUE)))
+cat(sprintf("Extent:     %s\n", paste(round(as.vector(ext(r)), 0), collapse = ", ")))
+cat(sprintf("Resolution: %s metres\n", paste(round(res(r), 0), collapse = " x ")))
+cat(sprintf("Dimensions: %d rows x %d cols\n", nrow(r), ncol(r)))
+cat(sprintf("NA cells:   %d\n", global(is.na(r), "sum")[[1]]))
+```
+
+## 2a. Global value range of the Halpern raster
+
+This is the critical check — confirms you have the correct raster file (cumulative
+impact, range 0–15.4) rather than an individual stressor layer (range 0–1).
+
+```{r raster-range}
+r_min <- global(r, "min", na.rm = TRUE)[[1]]
+r_max <- global(r, "max", na.rm = TRUE)[[1]]
+r_mean <- global(r, "mean", na.rm = TRUE)[[1]]
+
+cat(sprintf("Global value range of Halpern raster:\n"))
+cat(sprintf("  Min:  %.4f\n", r_min))
+cat(sprintf("  Max:  %.4f\n", r_max))
+cat(sprintf("  Mean: %.4f\n", r_mean))
+
+if (r_max <= 1.0) {
+  warning("Max value is <= 1.0 — you likely have an individual stressor layer,",
+          " NOT the cumulative impact raster. Download Package 5 from KNB.")
+} else if (r_max > 15.4) {
+  warning("Max value exceeds 15.4 — check which raster file you are using.")
+} else {
+  cat(sprintf("\n✓ Max value (%.2f) consistent with Halpern 2015 cumulative",
+              " impact layer (expected max ~15.4)\n", r_max))
+}
+```
+# 2c. Verify raster has zero or NA
+Make sure rater is imported correctly- land is coded as 0 and not NA
+and that this is not an import issue
+
+```{r raster-nodata-check}
+# =============================================================================
+# CHECK: Are NA/NoData values in the Halpern raster being read correctly?
+# We need to verify whether land = stored 0 vs NA misread as 0
+# =============================================================================
+
+cat("=== Raster NoData / NA diagnostics ===\n\n")
+
+# 1. Check what NoData value is set in the raster metadata
+cat("--- 1. Raster metadata ---\n")
+cat(sprintf("NoData value in raster:  %s\n",
+    ifelse(is.na(NAflag(r)), "NOT SET (no NoData flag)", NAflag(r))))
+cat(sprintf("Min value in raster:     %.6f\n",
+    global(r, "min", na.rm = TRUE)[[1]]))
+cat(sprintf("Min value (no NA removal): %.6f\n",
+    global(r, "min", na.rm = FALSE)[[1]]))
+cat(sprintf("Total NA cells:          %d\n",
+    global(is.na(r), "sum")[[1]]))
+cat(sprintf("Total zero cells:        %d\n",
+    global(r == 0, "sum", na.rm = TRUE)[[1]]))
+cat(sprintf("Total cells:             %d\n",
+    ncell(r)))
+cat("\n")
+
+# 2. Check a known land location — e.g. centre of France (2.3E, 46.8N)
+# If land is NA, extraction should return NA
+# If land is 0, extraction should return 0
+cat("--- 2. Extract at known LAND locations ---\n")
+land_test_pts <- data.frame(
+  name = c("Centre of France", "Central Australia",
+           "Central USA", "Sahara Desert"),
+  lon  = c(2.3,   134.0,  -96.0,   20.0),
+  lat  = c(46.8,  -25.0,   39.0,   23.0)
+)
+
+land_v_test <- vect(land_test_pts, geom = c("lon", "lat"), crs = "EPSG:4326")
+land_v_proj <- project(land_v_test, crs(r))
+land_extracted <- terra::extract(r, land_v_proj)
+
+for (i in seq_len(nrow(land_test_pts))) {
+  val <- land_extracted[i, 2]
+  cat(sprintf("  %-22s -> %s\n",
+      land_test_pts$name[i],
+      ifelse(is.na(val), "NA (correctly masked)",
+             sprintf("%.4f (%s)", val,
+                     ifelse(val == 0, "ZERO — land stored as 0",
+                            "non-zero — unexpected")))))
+}
+cat("\n")
+
+# 3. Check a known OCEAN location — should be non-zero
+cat("--- 3. Extract at known OCEAN locations ---\n")
+ocean_test_pts <- data.frame(
+  name = c("North Sea", "Caribbean", "South China Sea"),
+  lon  = c(3.0,   -68.0,  113.0),
+  lat  = c(56.0,   15.0,   15.0)
+)
+
+ocean_v_test <- vect(ocean_test_pts, geom = c("lon", "lat"), crs = "EPSG:4326")
+ocean_v_proj <- project(ocean_v_test, crs(r))
+ocean_extracted <- terra::extract(r, ocean_v_proj)
+
+for (i in seq_len(nrow(ocean_test_pts))) {
+  val <- ocean_extracted[i, 2]
+  cat(sprintf("  %-22s -> %s\n",
+      ocean_test_pts$name[i],
+      ifelse(is.na(val), "NA (unexpected for open ocean)",
+             sprintf("%.4f", val))))
+}
+cat("\n")
+
+# 4. Verdict
+cat("--- 4. Verdict ---\n")
+nodata_flag <- NAflag(r)
+n_zeros     <- global(r == 0, "sum", na.rm = TRUE)[[1]]
+n_nas       <- global(is.na(r), "sum")[[1]]
+
+if (is.na(nodata_flag)) {
+  cat("NoData flag is NOT set in raster metadata.\n")
+  cat("terra cannot distinguish 0 from NoData.\n")
+  cat("Land cells stored as 0 will be read as 0, not NA.\n")
+} else {
+  cat(sprintf("NoData flag = %.0f\n", nodata_flag))
+  cat("terra will correctly convert flagged cells to NA.\n")
+}
+
+cat(sprintf("\nZero cells in raster: %d\n", n_zeros))
+cat(sprintf("NA cells in raster:   %d\n", n_nas))
+
+if (n_nas == 0 & n_zeros > 0) {
+  cat("\nCONCLUSION: Raster has NO NA cells but HAS zero cells.\n")
+  cat("Land is stored as 0, not NoData.\n")
+  cat("This is a raster encoding issue, not an import artefact.\n")
+} else if (n_nas > 0) {
+  cat("\nCONCLUSION: Raster has proper NA cells.\n")
+  cat("Check land test extractions above to confirm.\n")
+}
+```
+
+---
+
+# 3. Load Danovaro Dataset
+
+```{r load-danovaro}
+dat <- read_excel(danovaro_xlsx, sheet = "Sheet 1", col_types = "text")
+
+# Assign correct column names (verified against dataset_PRD.xlsx):
+# Col 1:  Biogeographic_region
+# Col 2:  Country
+# Col 3:  Site
+# Col 4:  Latitude
+# Col 5:  Longitude
+# Col 6:  Global_cumulative_Impact
+# Col 7:  Ecosystem
+# Col 8:  latitudinal_gradient  (duplicate of Latitude — dropped)
+# Col 9:  Intervention_year
+# Col 10: Intervention_Extention
+# Col 11: survival_perc
+# Col 12: Delta_years
+# Col 13: References
+# Col 14: Reference_short
+# Col 15: Estimate_ID
+
+names(dat) <- c(
+  "bio_region", "country", "site",
+  "lat", "lon", "impact_danovaro",
+  "ecosystem", "lat_gradient_drop",
+  "year", "extent_m2",
+  "survival_pct", "delta_years",
+  "reference", "reference_short", "estimate_id"
+)
+
+dat <- dat %>% select(-lat_gradient_drop)
+
+# Coerce numeric columns — handles "na" strings, whitespace, stray characters
+clean_num <- function(x) {
+  x <- trimws(x)
+  x[tolower(x) %in% c("na", "n/a", "")] <- NA
+  x <- gsub("[^0-9.\\-]", "", x)
+  as.numeric(x)
+}
+
+dat <- dat %>%
+  mutate(
+    lat             = clean_num(lat),
+    lon             = clean_num(lon),
+    impact_danovaro = clean_num(impact_danovaro),
+    survival_pct    = clean_num(survival_pct),
+    year            = clean_num(year),
+    extent_m2       = clean_num(extent_m2),
+    delta_years     = clean_num(delta_years),
+    estimate_id     = clean_num(estimate_id)
+  )
+
+coords <- dat %>%
+  filter(!is.na(lat), !is.na(lon)) %>%
+  mutate(row_id = row_number())
+```
+
+
+
+
+```{r data-summary}
+cat("=== Danovaro dataset summary ===\n")
+cat(sprintf("Total rows with coordinates:   %d\n", nrow(coords)))
+cat(sprintf("Rows with impact = 0:          %d (%.1f%% of non-NA)\n",
+    sum(coords$impact_danovaro == 0, na.rm = TRUE),
+    100 * sum(coords$impact_danovaro == 0, na.rm = TRUE) /
+          sum(!is.na(coords$impact_danovaro))))
+cat(sprintf("Rows with impact < 0:          %d\n",
+    sum(coords$impact_danovaro < 0, na.rm = TRUE)))
+cat(sprintf("Rows with impact > 15.4:       %d\n",
+    sum(coords$impact_danovaro > 15.4, na.rm = TRUE)))
+cat(sprintf("Rows with impact = NA:         %d\n",
+    sum(is.na(coords$impact_danovaro))))
+
+# Report impossible values
+high_vals <- coords %>%
+  filter(!is.na(impact_danovaro), impact_danovaro > 15.4) %>%
+  select(country, site, ecosystem, lat, lon, impact_danovaro)
+
+if (nrow(high_vals) > 0) {
+  cat("\nValues above Halpern maximum (>15.4) — impossible:\n")
+  print(high_vals)
+}
+```
+
+---
+
+# 4. Reproject Coordinates
+
+```{r reproject}
+# Halpern rasters use Mollweide projection — must reproject WGS84 lat/lon
+pts_wgs84 <- vect(coords[, c("lon", "lat")],
+                  geom = c("lon", "lat"),
+                  crs  = "EPSG:4326")
+
+pts_proj <- project(pts_wgs84, crs(r))
+cat(sprintf("Reprojected %d points to raster CRS (Mollweide)\n", nrow(pts_proj)))
+```
+
+---
+
+# 5. Extract Raster Values
+
+```{r extract-values}
+# =============================================================================
+# THREE COLUMNS — cascading fallback strategy
+# =============================================================================
+#
+# halpern_extent  (raw exact / nearest-neighbour cell)
+#    The single raster cell whose centre is closest to the site coordinate.
+#    Returns 0 for land/zero-impact cells; NA outside the raster extent.
+#    Stored as the diagnostic baseline — not used in regressions directly.
+#
+# halpern_bilinear  (exact → bilinear fallback, matching Danovaro method)
+#    Uses the exact value when it is non-zero and non-NA (the common case).
+#    Falls back to bilinear interpolation ONLY when exact = 0 or NA,
+#    matching how Danovaro et al. (2025) describe their ArcGIS extraction:
+#    bilinear was applied to resolve zeros at coastal sites where the point
+#    fell on a land/zero cell but surrounding ocean cells were non-zero.
+#    For most sites halpern_bilinear == halpern_extent; they differ only
+#    at the subset of sites where exact extraction returned 0.
+#
+# halpern_nearest  (bilinear → nearest non-zero fallback, ≤10 km)
+#    Uses halpern_bilinear when it is non-zero and non-NA.
+#    Falls back to the mean of non-zero, non-NA cells in an expanding
+#    square window (2 → 5 → 10 km half-width, Mollweide metres) ONLY when
+#    halpern_bilinear = 0 or NA. Hard cap at 10 km: sites with no non-zero
+#    cell within 10 km remain NA. Designed for sensitivity analysis — 10 km
+#    is an ecologically defensible limit for nearshore restoration contexts.
+# =============================================================================
+
+cat("Extracting values — this may take a moment...\n")
+
+# ── Raw extraction 1: exact cell ──────────────────────────────────────────────
+extracted           <- terra::extract(r, pts_proj)
+names(extracted)[2] <- "halpern_value_extent"
+
+# ── Raw extraction 2: bilinear, zeros excluded from interpolation ─────────────
+# Zero cells at land/ocean boundaries are false zeros, not genuine low-impact
+# ocean. Masking them to NA before bilinear ensures terra renormalises the
+# interpolation weights over non-zero cells only, so a coastal site surrounded
+# by 1 ocean cell (3.0) and 3 boundary zeros gets ~3.0, not ~0.75.
+r_nz <- terra::classify(r, cbind(0, NA))   # reclassify 0 → NA
+
+extracted_bilinear           <- terra::extract(r_nz, pts_proj, method = "bilinear")
+names(extracted_bilinear)[2] <- "halpern_value_bilinear"
+
+raw_exact    <- extracted$halpern_value_extent
+raw_bilinear <- extracted_bilinear$halpern_value_bilinear
+
+cat(sprintf("Raw exact zeros:    %d\n", sum(raw_exact    == 0, na.rm = TRUE)))
+cat(sprintf("Raw bilinear zeros (zeros-excluded): %d\n", sum(raw_bilinear == 0, na.rm = TRUE)))
+
+# ── Cascade 1: halpern_bilinear — exact first, bilinear fallback ──────────────
+# Use exact value when non-NA and > 0; use bilinear only when exact = 0 or NA.
+bilinear_combined <- ifelse(!is.na(raw_exact) & raw_exact > 0, raw_exact, raw_bilinear)
+cat(sprintf("Combined (exact + bilinear fallback) zeros: %d\n",
+            sum(bilinear_combined == 0, na.rm = TRUE)))
+
+# ── Cascade 2: halpern_nearest — bilinear first, nearest-non-zero fallback ───
+# Search for nearest non-zero cell only when bilinear_combined = 0 or NA.
+SEARCH_STEPS_M   <- c(2000, 5000, 10000)   # 2, 5, 10 km half-widths
+zero_mask_bil    <- is.na(bilinear_combined) | bilinear_combined == 0
+nearest_combined <- bilinear_combined        # start from cascade-1 values
+
+n_zeros_bilinear <- sum(zero_mask_bil, na.rm = TRUE)
+if (n_zeros_bilinear > 0) {
+  cat(sprintf("Searching for nearest non-zero (max 10 km) for %d bilinear-zero/NA points...\n",
+              n_zeros_bilinear))
+
+  pts_zero     <- pts_proj[which(zero_mask_bil), ]
+  zero_coords  <- crds(pts_zero)           # Mollweide metres
+  nearest_vals <- rep(NA_real_, n_zeros_bilinear)
+
+  for (i in seq_len(n_zeros_bilinear)) {
+    x0 <- zero_coords[i, 1]
+    y0 <- zero_coords[i, 2]
+
+    for (buf in SEARCH_STEPS_M) {
+      r_crop <- terra::crop(r, terra::ext(x0 - buf, x0 + buf, y0 - buf, y0 + buf))
+      nz     <- terra::values(r_crop, mat = FALSE)
+      nz     <- nz[!is.na(nz) & nz > 0]
+      if (length(nz) > 0) {
+        nearest_vals[i] <- mean(nz)
+        break
+      }
+      # If buf == max and still nothing found, nearest_vals[i] stays NA
+    }
+  }
+
+  nearest_combined[which(zero_mask_bil)] <- nearest_vals
+
+  cat(sprintf("  Non-zero found within 10 km: %d / %d sites\n",
+              sum(!is.na(nearest_vals)), n_zeros_bilinear))
+  cat(sprintf("  Remain NA (no non-zero within 10 km): %d\n",
+              sum(is.na(nearest_vals))))
+}
+
+results <- coords %>%
+  mutate(
+    halpern_extent   = raw_exact,
+    halpern_bilinear = bilinear_combined,   # exact → bilinear fallback
+    halpern_nearest  = nearest_combined,    # exact → bilinear → nearest fallback
+    # Danovaro impact categories applied to halpern_bilinear (thresholds from their Fig. 3)
+    impact_category  = case_when(
+      is.na(halpern_bilinear)          ~ NA_character_,
+      halpern_bilinear < 2.739         ~ "low",
+      halpern_bilinear <= 4.02         ~ "medium",
+      halpern_bilinear >  4.02         ~ "high"
+    ),
+    impact_zero_in_danovaro = (!is.na(impact_danovaro) & impact_danovaro == 0),
+    impact_neg_in_danovaro  = (!is.na(impact_danovaro) & impact_danovaro < 0),
+    impact_high_in_danovaro = (!is.na(impact_danovaro) & impact_danovaro > 15.4)
+  )
+
+cat(sprintf("Extraction complete: %d rows\n", nrow(results)))
+cat(sprintf("halpern_bilinear — zeros: %d  |  NAs: %d  |  non-zero: %d\n",
+    sum(results$halpern_bilinear == 0,  na.rm = TRUE),
+    sum(is.na(results$halpern_bilinear)),
+    sum(results$halpern_bilinear > 0,   na.rm = TRUE)))
+cat(sprintf("halpern_nearest  — zeros: %d  |  NAs: %d  |  non-zero: %d\n",
+    sum(results$halpern_nearest == 0,  na.rm = TRUE),
+    sum(is.na(results$halpern_nearest)),
+    sum(results$halpern_nearest > 0,   na.rm = TRUE)))
+cat("\nDanovaro impact categories (halpern_bilinear):\n")
+print(table(results$impact_category, useNA = "ifany"))
+```
+
+---
+
+# 6. Diagnostic: Zero-Coded Sites
+
+```{r zero-diagnostics}
+zero_sites <- results %>%
+  filter(impact_zero_in_danovaro) %>%
+  select(country, ecosystem, lat, lon,
+         impact_danovaro, halpern_extent, halpern_bilinear) %>%
+  arrange(country)
+
+n_zero     <- nrow(zero_sites)
+
+# ── Exact-cell extraction (halpern_extent) ────────────────────────────────────
+n_nonzero  <- sum(!is.na(zero_sites$halpern_extent) & zero_sites$halpern_extent > 0)
+n_na       <- sum(is.na(zero_sites$halpern_extent))
+n_true0    <- sum(!is.na(zero_sites$halpern_extent) & zero_sites$halpern_extent == 0)
+
+cat(sprintf("Sites coded as impact=0 in Danovaro:          %d\n", n_zero))
+cat(sprintf("\n--- Exact-cell extraction (halpern_extent) ---\n"))
+cat(sprintf("  Of those, NON-ZERO in Halpern raster:       %d (%.1f%%)\n",
+    n_nonzero, 100 * n_nonzero / n_zero))
+cat(sprintf("  Of those, NA in Halpern raster (no data):   %d (%.1f%%)\n",
+    n_na, 100 * n_na / n_zero))
+cat(sprintf("  Of those, genuinely 0 in Halpern raster:    %d (%.1f%%)\n",
+    n_true0, 100 * n_true0 / n_zero))
+cat(sprintf("  Halpern values — Mean: %.3f  Median: %.3f  Min: %.3f  Max: %.3f\n",
+    mean(zero_sites$halpern_extent,   na.rm = TRUE),
+    median(zero_sites$halpern_extent, na.rm = TRUE),
+    min(zero_sites$halpern_extent,    na.rm = TRUE),
+    max(zero_sites$halpern_extent,    na.rm = TRUE)))
+
+# ── Bilinear interpolation (halpern_bilinear — matches Danovaro/ArcGIS method) ─
+n_nonzero_bil <- sum(!is.na(zero_sites$halpern_bilinear) & zero_sites$halpern_bilinear > 0)
+n_na_bil      <- sum(is.na(zero_sites$halpern_bilinear))
+n_true0_bil   <- sum(!is.na(zero_sites$halpern_bilinear) & zero_sites$halpern_bilinear == 0)
+
+cat(sprintf("\n--- Bilinear interpolation (halpern_bilinear) ---\n"))
+cat(sprintf("  Of those, NON-ZERO in Halpern raster:       %d (%.1f%%)\n",
+    n_nonzero_bil, 100 * n_nonzero_bil / n_zero))
+cat(sprintf("  Of those, NA in Halpern raster (no data):   %d (%.1f%%)\n",
+    n_na_bil, 100 * n_na_bil / n_zero))
+cat(sprintf("  Of those, genuinely 0 in Halpern raster:    %d (%.1f%%)\n",
+    n_true0_bil, 100 * n_true0_bil / n_zero))
+cat(sprintf("  Halpern values — Mean: %.3f  Median: %.3f  Min: %.3f  Max: %.3f\n",
+    mean(zero_sites$halpern_bilinear,   na.rm = TRUE),
+    median(zero_sites$halpern_bilinear, na.rm = TRUE),
+    min(zero_sites$halpern_bilinear,    na.rm = TRUE),
+    max(zero_sites$halpern_bilinear,    na.rm = TRUE)))
+```
+
+```{r zero-table}
+zero_sites %>%
+  mutate(across(where(is.numeric), ~round(., 3)))
+```
+
+# 6b. LAND CHECK 
+  Uses same world polygons already loaded for mapping.
+    Note: indicative only — coastline resolution and projection differences
+   mean some nearshore ocean cells may be flagged and vice versa.
+
+```{r land-check, message=FALSE}
+# Point-in-polygon using world polygons loaded in setup
+sites_sf <- results %>%
+  mutate(row_id_check = row_number()) %>%
+  st_as_sf(coords = c("lon", "lat"), crs = 4326)
+
+on_land_vec <- st_intersects(sites_sf, world_sf_union, sparse = FALSE)[, 1]
+
+# Join on_land flag back to results
+results <- results %>%
+  mutate(
+    row_id_check = row_number(),
+    on_land      = on_land_vec
+  ) %>%
+  select(-row_id_check)
+
+cat(sprintf("Total rows with on_land assigned: %d\n", nrow(results)))
+cat(sprintf("Sites with coordinate on land:    %d (%.1f%%)\n",
+    sum(results$on_land, na.rm = TRUE),
+    100 * mean(results$on_land, na.rm = TRUE)))
+cat("Note: 'on land' includes intertidal and very shallow sites — the Halpern\n")
+cat("raster encodes land as 0 (no NoData flag), so these sites are assigned\n")
+cat("impact = 0 by default regardless of true human pressure.\n")
+
+# ── Build zero_category FIRST, then summarise from it ────────────────────────
+results <- results %>%
+  mutate(
+    zero_category = case_when(
+      is.na(impact_danovaro) | impact_danovaro != 0  ~ "Valid (non-zero)",
+      impact_danovaro == 0 & on_land                 ~ "Zero — on land (intertidal/shallow)",
+      impact_danovaro == 0 & !on_land &
+        !is.na(halpern_extent) & halpern_extent > 0  ~ "Zero — ocean, Halpern non-zero",
+      impact_danovaro == 0 & !on_land                ~ "Zero — ocean, Halpern also zero",
+      TRUE                                           ~ "Other"
+    )
+  )
+
+# ── Summarise from the now-populated zero_category ────────────────────────────
+zero_check <- results %>%
+  filter(!is.na(impact_danovaro), impact_danovaro == 0)
+
+n_total         <- nrow(zero_check)
+n_land          <- sum(zero_check$zero_category == "Zero — on land (intertidal/shallow)", na.rm = TRUE)
+n_ocean_nonzero <- sum(zero_check$zero_category == "Zero — ocean, Halpern non-zero",      na.rm = TRUE)
+n_ocean_zero    <- sum(zero_check$zero_category == "Zero — ocean, Halpern also zero",      na.rm = TRUE)
+n_unresolved    <- sum(is.na(zero_check$zero_category))
+
+cat(sprintf("\nOf the %d zero-coded sites:\n", n_total))
+cat(sprintf("  On land / intertidal (Halpern raster = 0): %d (%.1f%%)\n",
+    n_land,          100 * n_land / n_total))
+cat(sprintf("  Over ocean, Halpern raster non-zero:       %d (%.1f%%)\n",
+    n_ocean_nonzero, 100 * n_ocean_nonzero / n_total))
+cat(sprintf("  Over ocean, Halpern raster also zero:      %d (%.1f%%)\n",
+    n_ocean_zero,    100 * n_ocean_zero / n_total))
+cat(sprintf("  Unresolved:                                %d (%.1f%%)\n",
+    n_unresolved,    100 * n_unresolved / n_total))
+cat(sprintf("  Accounted for:                             %d / %d\n",
+    n_land + n_ocean_nonzero + n_ocean_zero, n_total))
+
+cat("\nzero_category breakdown:\n")
+print(table(zero_check$zero_category, useNA = "ifany"))
+```
+
+
+```{r zero-summary-plot}
+# Summary figure: breakdown of the 158 zeros
+zero_plot_df <- results %>%
+  filter(!is.na(impact_danovaro), impact_danovaro == 0) %>%
+  count(zero_category) %>%
+  mutate(
+    zero_category = factor(zero_category, levels = c(
+      "Zero — on land",
+      "Zero — confirmed error\n(ocean, Halpern non-zero)",
+      "Zero — ocean, Halpern also zero"
+    )),
+    pct = 100 * n / sum(n),
+    label = sprintf("%d\n(%.0f%%)", n, pct)
+  )
+
+ggplot(zero_plot_df, aes(x = zero_category, y = n, fill = zero_category)) +
+  geom_col(width = 0.6, colour = "grey30", linewidth = 0.4) +
+  geom_text(aes(label = label), vjust = -0.4, size = 3.5, lineheight = 0.9) +
+  scale_fill_manual(values = c(
+    "Zero — on land"                              = "#7b2d8b",
+    "Zero — confirmed error\n(ocean, Halpern non-zero)" = "#FF6B00",
+    "Zero — ocean, Halpern also zero"             = "#a8c8e8"
+  )) +
+  scale_y_continuous(
+    limits = c(0, max(zero_plot_df$n) * 1.2),
+    expand = c(0, 0)
+  ) +
+  labs(
+    title    = "Breakdown of 158 zero-coded impact values in Danovaro et al. (2025)",
+    subtitle = paste0(
+      "Three mutually exclusive explanations for impact = 0 in the dataset.\n",
+      "Land check uses world polygon intersection (indicative — see caption)."
+    ),
+    x = NULL,
+    y = "Number of observations",
+    caption = paste0(
+      "Land check: point-in-polygon test against Natural Earth world polygons (maps package).\n",
+      "Classification is indicative — coastline resolution and projection differences\n",
+      "may misclassify some nearshore ocean cells as land or vice versa.\n",
+      "Halpern raster: doi:10.5063/F19Z92TW — Package 5, all 19 stressors, 2013."
+    )
+  ) +
+  theme_bw(base_size = 12) +
+  theme(
+    legend.position = "none",
+    axis.text.x     = element_text(size = 9, lineheight = 0.9),
+    plot.subtitle   = element_text(size = 8.5, colour = "grey30"),
+    plot.caption    = element_text(size = 7,   colour = "grey50", hjust = 0),
+    panel.grid.major.x = element_blank()
+  )
+```
+
+
+
+
+---
+
+# 7. Correlation: Danovaro vs. Halpern
+
+```{r correlation}
+comparison <- results %>%
+  filter(!is.na(halpern_extent), !is.na(impact_danovaro))
+
+comparison_nozero <- comparison %>% filter(impact_danovaro > 0)
+
+cat(sprintf("Overall correlation (n=%d, includes zeros):\n", nrow(comparison)))
+cat(sprintf("  r (extent): %.4f\n",
+    cor(comparison$impact_danovaro, comparison$halpern_extent, use = "complete.obs")))
+
+cat(sprintf("\nCorrelation EXCLUDING zeros (n=%d):\n", nrow(comparison_nozero)))
+cat(sprintf("  r (extent): %.4f\n",
+    cor(comparison_nozero$impact_danovaro, comparison_nozero$halpern_extent,
+        use = "complete.obs")))
+```
+```{r scatter-plot}
+# Identify and report the outlier before plotting
+outliers <- comparison %>%
+  filter(impact_danovaro > 15.4 | impact_danovaro < 0)
+
+if (nrow(outliers) > 0) {
+  cat("Outliers excluded from plot axes (shown as annotation):\n")
+  print(outliers %>% select(country, ecosystem, lat, lon,
+                             impact_danovaro, halpern_extent))
+}
+
+n_outliers  <- nrow(outliers)
+outlier_note <- if (n_outliers > 0)
+  sprintf("\n%d impossible value(s) outside axis range excluded (e.g. impact = %.0f in %s)",
+          n_outliers, outliers$impact_danovaro[1], outliers$country[1]) else ""
+
+# r for annotating — calculated on the capped subset
+r_capped <- cor(
+  comparison$impact_danovaro[comparison$impact_danovaro <= 15.4 & comparison$impact_danovaro >= 0],
+  comparison$halpern_extent[comparison$impact_danovaro <= 15.4 & comparison$impact_danovaro >= 0],
+  use = "complete.obs")
+
+n_capped <- sum(comparison$impact_danovaro <= 15.4 &
+                comparison$impact_danovaro >= 0 &
+                !is.na(comparison$halpern_extent))
+
+ggplot(comparison %>% filter(impact_danovaro <= 15.4, impact_danovaro >= 0),
+       aes(x = halpern_extent, y = impact_danovaro)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed",
+              colour = "grey40", linewidth = 0.8) +
+  geom_point(aes(colour = impact_zero_in_danovaro), alpha = 0.5, size = 2) +
+  geom_smooth(method = "lm", se = TRUE,
+              colour = "black", linewidth = 0.8, alpha = 0.15) +
+  scale_colour_manual(
+    values = c("FALSE" = "steelblue", "TRUE" = "tomato"),
+    labels = c("FALSE" = "Non-zero in Danovaro",
+               "TRUE"  = "Zero-coded in Danovaro (suspect)")
+  ) +
+  scale_x_continuous(limits = c(0, 15.4), breaks = seq(0, 15, 3)) +
+  scale_y_continuous(limits = c(0, 15.4), breaks = seq(0, 15, 3)) +
+  annotate("text", x = 14, y = 1.5, hjust = 1, size = 3.2, colour = "grey30",
+           label = sprintf("r = %.3f (n = %d)\np > 0.05", r_capped, n_capped)) +
+  labs(
+    title    = "Danovaro reported impact vs. Halpern 2015 raster value",
+    subtitle = paste0(
+      "If extraction was correct, points should fall on the dashed 1:1 line (r ≈ 1.0)\n",
+      "Red = zero-coded in Danovaro | Black line = actual regression",
+      outlier_note),
+    x       = "Halpern 2015 raster value extracted at site coordinates (exact cell)",
+    y       = "Impact score reported in Danovaro et al.",
+    colour  = NULL,
+    caption = "Both axes capped at 0–15.4 (valid range of Halpern 2015 layer)"
+  ) +
+  theme_bw(base_size = 12) +
+  theme(legend.position = "bottom",
+        plot.subtitle   = element_text(size = 8.5, colour = "grey30"),
+        plot.caption    = element_text(size = 7.5, colour = "grey50"))
+```
+
+```{r correlation-bilinear}
+# Same comparison as above but using halpern_bilinear (bilinear interpolation —
+# the method Danovaro et al. used in ArcGIS) instead of the exact-cell extract.
+comparison_bil <- results %>%
+  filter(!is.na(halpern_bilinear), !is.na(impact_danovaro))
+
+comparison_bil_nozero <- comparison_bil %>% filter(impact_danovaro > 0)
+
+cat(sprintf("Bilinear — overall correlation (n=%d, includes zeros):\n", nrow(comparison_bil)))
+cat(sprintf("  r (bilinear): %.4f\n",
+    cor(comparison_bil$impact_danovaro, comparison_bil$halpern_bilinear,
+        use = "complete.obs")))
+
+cat(sprintf("\nBilinear — correlation EXCLUDING zeros (n=%d):\n", nrow(comparison_bil_nozero)))
+cat(sprintf("  r (bilinear): %.4f\n",
+    cor(comparison_bil_nozero$impact_danovaro, comparison_bil_nozero$halpern_bilinear,
+        use = "complete.obs")))
+```
+
+```{r scatter-plot-bilinear}
+outliers_bil <- comparison_bil %>%
+  filter(impact_danovaro > 15.4 | impact_danovaro < 0)
+
+outlier_note_bil <- if (nrow(outliers_bil) > 0)
+  sprintf("\n%d impossible value(s) outside axis range excluded (e.g. impact = %.0f in %s)",
+          nrow(outliers_bil), outliers_bil$impact_danovaro[1], outliers_bil$country[1]) else ""
+
+r_capped_bil <- cor(
+  comparison_bil$impact_danovaro[comparison_bil$impact_danovaro <= 15.4 &
+                                   comparison_bil$impact_danovaro >= 0],
+  comparison_bil$halpern_bilinear[comparison_bil$impact_danovaro <= 15.4 &
+                                    comparison_bil$impact_danovaro >= 0],
+  use = "complete.obs")
+
+n_capped_bil <- sum(comparison_bil$impact_danovaro <= 15.4 &
+                    comparison_bil$impact_danovaro >= 0 &
+                    !is.na(comparison_bil$halpern_bilinear))
+
+ggplot(comparison_bil %>% filter(impact_danovaro <= 15.4, impact_danovaro >= 0),
+       aes(x = halpern_bilinear, y = impact_danovaro)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed",
+              colour = "grey40", linewidth = 0.8) +
+  geom_point(aes(colour = impact_zero_in_danovaro), alpha = 0.5, size = 2) +
+  geom_smooth(method = "lm", se = TRUE,
+              colour = "black", linewidth = 0.8, alpha = 0.15) +
+  scale_colour_manual(
+    values = c("FALSE" = "steelblue", "TRUE" = "tomato"),
+    labels = c("FALSE" = "Non-zero in Danovaro",
+               "TRUE"  = "Zero-coded in Danovaro (suspect)")
+  ) +
+  scale_x_continuous(limits = c(0, 15.4), breaks = seq(0, 15, 3)) +
+  scale_y_continuous(limits = c(0, 15.4), breaks = seq(0, 15, 3)) +
+  annotate("text", x = 14, y = 1.5, hjust = 1, size = 3.2, colour = "grey30",
+           label = sprintf("r = %.3f (n = %d)", r_capped_bil, n_capped_bil)) +
+  labs(
+    title    = "Danovaro reported impact vs. Halpern 2015 bilinear interpolation",
+    subtitle = paste0(
+      "Bilinear interpolation matches the ArcGIS method described in Danovaro et al.\n",
+      "Red = zero-coded in Danovaro | Black line = actual regression",
+      outlier_note_bil),
+    x       = "Halpern 2015 raster value (bilinear interpolation)",
+    y       = "Impact score reported in Danovaro et al.",
+    colour  = NULL,
+    caption = "Both axes capped at 0–15.4 (valid range of Halpern 2015 layer)"
+  ) +
+  theme_bw(base_size = 12) +
+  theme(legend.position = "bottom",
+        plot.subtitle   = element_text(size = 8.5, colour = "grey30"),
+        plot.caption    = element_text(size = 7.5, colour = "grey50"))
+```
+
+---
+
+# 7b. Regression: Cumulative Impact ~ Survival (two extraction methods)
+
+Two OLS regressions with `survival_pct` as the independent variable:
+
+1. **Original extraction** — zero-coded impact values removed (n excludes Danovaro zeros)
+2. **Nearest non-zero extraction** — `halpern_nearest` replaces zeros with the nearest non-zero raster value
+
+```{r regression-survival}
+# ── Regression 1: bilinear extraction (Danovaro method) ──────────────────────
+# Uses halpern_bilinear — weighted average of 4 surrounding cells (ArcGIS
+# default). This is our best reconstruction of how Danovaro et al. (2025)
+# extracted cumulative impact values. Zeros and NAs both excluded.
+reg1_dat <- results %>%
+  filter(!is.na(survival_pct),
+         survival_pct <= 100,
+         !is.na(halpern_bilinear),
+         halpern_bilinear > 0)
+
+lm1 <- lm(halpern_bilinear ~ survival_pct, data = reg1_dat)
+
+cat("=== Regression 1: halpern_bilinear ~ survival_pct (bilinear, zeros removed) ===\n")
+cat(sprintf("n = %d\n\n", nrow(reg1_dat)))
+print(summary(lm1))
+
+# ── Regression 2: nearest non-zero within 10 km ───────────────────────────────
+# Uses halpern_nearest — exact extraction for non-zero sites; for zero sites,
+# mean of non-zero cells within the smallest search window up to 10 km.
+# Sites with no non-zero cell within 10 km are NA and excluded here.
+reg2_dat <- results %>%
+  filter(!is.na(survival_pct),
+         survival_pct <= 100,
+         !is.na(halpern_nearest),
+         halpern_nearest > 0)
+
+lm2 <- lm(halpern_nearest ~ survival_pct, data = reg2_dat)
+
+cat("\n=== Regression 2: halpern_nearest ~ survival_pct (nearest non-zero ≤10 km, zeros removed) ===\n")
+cat(sprintf("n = %d\n\n", nrow(reg2_dat)))
+print(summary(lm2))
+
+# ── n summary ─────────────────────────────────────────────────────────────────
+cat("\n=== n summary ===\n")
+cat(sprintf("reg1_dat n (bilinear):               %d\n", nrow(reg1_dat)))
+cat(sprintf("reg2_dat n (nearest non-zero ≤10km): %d\n", nrow(reg2_dat)))
+cat(sprintf("Difference:                          %d\n", nrow(reg1_dat) - nrow(reg2_dat)))
+
+# ── Side-by-side key coefficients ─────────────────────────────────────────────
+cat("\n=== Comparison ===\n")
+compare_tbl <- tibble(
+  Model      = c("Reg 1 — bilinear (Danovaro method)",
+                 "Reg 2 — nearest non-zero \u226410 km"),
+  n          = c(nrow(reg1_dat), nrow(reg2_dat)),
+  Intercept  = c(coef(lm1)[1], coef(lm2)[1]),
+  slope_surv = c(coef(lm1)[2], coef(lm2)[2]),
+  R2         = c(summary(lm1)$r.squared,     summary(lm2)$r.squared),
+  adj_R2     = c(summary(lm1)$adj.r.squared, summary(lm2)$adj.r.squared),
+  p_slope    = c(summary(lm1)$coefficients[2, 4], summary(lm2)$coefficients[2, 4])
+) %>%
+  mutate(across(where(is.numeric), ~round(., 4)))
+
+print(compare_tbl)
+```
+
+---
+
+# 8. Save Results
+
+```{r save-csv}
+write.csv(
+  results %>% select(country, site, ecosystem, lat, lon,
+                     impact_danovaro, halpern_extent,
+                     impact_zero_in_danovaro, impact_neg_in_danovaro,
+                     impact_high_in_danovaro, survival_pct,
+                     delta_years, extent_m2),
+  file.path(output_dir, "halpern_extraction_results.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  zero_sites,
+  file.path(output_dir, "zero_sites_comparison.csv"),
+  row.names = FALSE
+)
+
+cat(sprintf("CSVs saved to %s\n", output_dir))
+```
+
+#. 9. GLobal map
+
+```{r global-map, fig.width=14, fig.height=8}
+# Downsample raster for display
+r_plot  <- aggregate(r, fact = 50, fun = "mean", na.rm = TRUE)
+r_wgs84 <- project(r_plot, "EPSG:4326", method = "bilinear")
+
+# Classify unique sites — 2 categories based on bilinear extraction (Danovaro method)
+sites_unique <- results %>%
+  group_by(lat, lon) %>%
+  slice(1) %>%
+  ungroup() %>%
+  filter(!is.na(impact_danovaro),
+         impact_danovaro >= 0,
+         impact_danovaro <= 15.4) %>%
+  mutate(
+    point_type = case_when(
+      is.na(halpern_bilinear) | halpern_bilinear == 0 ~ "Score = 0",
+      TRUE                                             ~ "Score > 0"
+    ),
+    point_type = factor(point_type, levels = c("Score > 0", "Score = 0"))
+  )
+
+n_nonzero <- sum(sites_unique$point_type == "Score > 0")
+n_zero    <- sum(sites_unique$point_type == "Score = 0")
+
+world <- map_data("world")
+
+map_plot <- ggplot() +
+
+  # Halpern raster — colour ramp avoids white/pale colours in the middle
+  # Uses blue -> teal -> yellow-green -> orange -> red, no white band
+  geom_spatraster(data = r_wgs84, alpha = 0.92) +
+  scale_fill_gradientn(
+    colours  = c("#08306b",   # deep navy   (0)
+                 "#2171b5",   # mid blue    (~1)
+                 "#6baed6",   # light blue  (~2)
+                 "#74c476",   # green       (~3)
+                 "#fd8d3c",   # orange      (~5)
+                 "#e31a1c",   # red         (~7)
+                 "#67000d"),  # dark red    (>=8)
+    na.value = "grey75",
+    limits   = c(0, 8),
+    oob      = scales::squish,
+    name     = "Cumulative\nImpact Index\n(Halpern 2015)",
+    breaks   = c(0, 2, 4, 6, 8),
+    labels   = c("0", "2", "4", "6", "≥8"),
+    guide    = guide_colorbar(
+      barwidth       = 1.2,
+      barheight      = 7,
+      title.position = "top",
+      title.hjust    = 0.5,
+      label.position = "right"
+    )
+  ) +
+
+  # Coastlines
+  geom_polygon(data = world, aes(x = long, y = lat, group = group),
+               fill = NA, colour = "grey50", linewidth = 0.2) +
+
+  # Layer 1: Score > 0 — dark dot with thin white outline
+  geom_point(
+    data  = sites_unique %>% filter(point_type == "Score > 0"),
+    aes(x = lon, y = lat),
+    shape = 21, fill = "grey10", colour = "white",
+    size = 1.0, stroke = 0.4
+  ) +
+
+  # Layer 2: Score = 0 — hollow circle, WHITE outline, transparent fill
+  geom_point(
+    data  = sites_unique %>% filter(point_type == "Score = 0"),
+    aes(x = lon, y = lat),
+    shape = 21, fill = NA, colour = "white",
+    size = 3.5, stroke = 1.3
+  ) +
+
+  labs(
+    title    = "Danovaro et al. (2025) restoration sites vs. Halpern 2015 Cumulative Impact Index",
+    subtitle = sprintf(
+      paste0(
+        "%d sites have bilinear cumulative impact score > 0 (solid dots).  ",
+        "%d sites have bilinear score = 0 (hollow white circles) — ",
+        "may reflect land/NA placement or genuinely low-impact locations."),
+      n_nonzero, n_zero),
+    x = NULL, y = NULL,
+    caption = paste0(
+      "Halpern raster: doi:10.5063/F19Z92TW — Package 5: all 19 stressors, 2013  |  ",
+      "Restoration sites: Danovaro et al. (2025) Supplementary Dataset 1\n",
+      "Raster downsampled (factor 50) for display; extraction used full 1 km² resolution  |  ",
+      "Colour scale capped at 8; values >8 shown as darkest red  |  ",
+      "Impossible values excluded (n=1, impact=39542 in Tanzania)  |  ",
+      "Point classification uses bilinear interpolation (matching Danovaro/ArcGIS method)"
+    )
+  ) +
+
+  # Annotated legend — avoids ggnewscale complexity and broken ggplot legends
+  # Positioned bottom-left over Southern Ocean
+  annotate("point", x = -172, y = -48,
+           shape = 21, fill = "grey10", colour = "white", size = 2, stroke = 0.5) +
+  annotate("text",  x = -163, y = -48, hjust = 0, size = 3.0,
+           colour = "grey10",
+           label = sprintf("Score > 0  (n = %d unique sites)", n_nonzero)) +
+
+  annotate("point", x = -172, y = -60,
+           shape = 21, fill = NA, colour = "white", size = 3.5, stroke = 1.3) +
+  annotate("text",  x = -163, y = -60, hjust = 0, size = 3.0, colour = "grey10",
+           label = sprintf("Score = 0  (n = %d)", n_zero)) +
+
+  coord_sf(xlim = c(-180, 180), ylim = c(-78, 85), expand = FALSE) +
+
+  theme_bw(base_size = 11) +
+  theme(
+    plot.title      = element_text(size = 10.5, face = "bold"),
+    plot.subtitle   = element_text(size = 8.5,  colour = "grey20"),
+    plot.caption    = element_text(size = 7,    colour = "grey50", hjust = 0),
+    legend.position = c(0.97, 0.38),       # inside plot, right side
+    legend.justification = c(1, 0.5),
+    legend.background = element_rect(fill = "grey20", colour = "grey40",
+                                     linewidth = 0.3),
+    legend.title    = element_text(size = 8,  colour = "white", hjust = 0.5),
+    legend.text     = element_text(size = 7.5, colour = "white"),
+    legend.key      = element_rect(fill = "grey20"),
+    axis.text       = element_blank(),
+    axis.ticks      = element_blank(),
+    panel.grid      = element_line(colour = "grey70", linewidth = 0.15),
+    panel.border    = element_rect(colour = "grey40")
+  )
+
+map_plot
+
+ggsave(file.path(output_dir, "danovaro_zero_sites_map.png"),
+       map_plot, width = 14, height = 8, dpi = 200)
+cat("Map saved.\n")
+```
+
+## 9a. Regional Zoom
+```{r regional-maps, fig.width=12, fig.height=10}
+library(ggspatial)
+
+# Crop-then-project: extract only the regional area from the Mollweide raster,
+# reproject with nearest-neighbour to preserve sharp ~1 km cell edges.
+crop_near <- function(r_mol, xlim, ylim, buf = 1) {
+  bbox <- vect(
+    cbind(c(xlim[1]-buf, xlim[2]+buf, xlim[2]+buf, xlim[1]-buf, xlim[1]-buf),
+          c(ylim[1]-buf, ylim[1]-buf, ylim[2]+buf, ylim[2]+buf, ylim[1]-buf)),
+    type = "polygons", crs = "EPSG:4326"
+  )
+  r_crop <- crop(r_mol, project(bbox, crs(r_mol)))
+  project(r_crop, "EPSG:4326", method = "near")
+}
+
+r_zoom_sea   <- crop_near(r, c(95, 135),  c(-5, 25))
+r_zoom_med   <- crop_near(r, c(-5, 22),   c(36, 48))
+r_zoom_carib <- crop_near(r, c(-90, -60), c(10, 30))
+r_zoom_neusa <- crop_near(r, c(-78, -65), c(34, 46))
+
+# Base zoom map builder
+zoom_map <- function(rast, xlim, ylim, title, subtitle) {
+  ggplot() +
+
+    geom_spatraster(data = rast, alpha = 0.92) +
+    scale_fill_gradientn(
+      colours  = c("#08306b","#2171b5","#6baed6",
+                   "#74c476","#fd8d3c","#e31a1c","#67000d"),
+      na.value = "grey75",
+      limits   = c(0, 8),
+      oob      = scales::squish,
+      name     = "Cumulative\nImpact Index\n(Halpern 2015)",
+      breaks   = c(0, 2, 4, 6, 8),
+      labels   = c("0", "2", "4", "6", "≥8"),
+      guide    = guide_colorbar(barwidth = 1.2, barheight = 7,
+                                title.position = "top", title.hjust = 0.5,
+                                label.position = "right")
+    ) +
+
+    geom_polygon(data = world, aes(x = long, y = lat, group = group),
+                 fill = NA, colour = "grey70", linewidth = 0.90) +
+
+    # Score > 0 — dark dot with thin white outline
+    geom_point(
+      data  = sites_unique %>% filter(point_type == "Score > 0"),
+      aes(x = lon, y = lat),
+      shape = 21, fill = "grey10", colour = "white",
+      size = 2.0, stroke = 0.4
+    ) +
+
+    # Score = 0 — hollow white outline
+    geom_point(
+      data  = sites_unique %>% filter(point_type == "Score = 0"),
+      aes(x = lon, y = lat),
+      shape = 21, fill = NA, colour = "white",
+      size = 3.5, stroke = 1.3
+    ) +
+
+    coord_sf(xlim = xlim, ylim = ylim, expand = FALSE) +
+
+    annotation_scale(
+      location   = "bl",
+      width_hint = 0.25,
+      style      = "bar",
+      text_col   = "white",
+      bar_cols   = c("grey30", "grey80"),
+      line_col   = "white",
+      pad_x      = unit(0.25, "cm"),
+      pad_y      = unit(0.25, "cm")
+    ) +
+
+    labs(
+      title    = title,
+      subtitle = subtitle,
+      x = NULL, y = NULL,
+      caption  = paste0(
+        "Raster at native ~1 km resolution, nearest-neighbour projection  |  ",
+        "Points classified by bilinear interpolation (Danovaro/ArcGIS method)  |  ",
+        "Hollow white = bilinear score = 0  |  Solid dot = bilinear score > 0"
+      )
+    ) +
+
+    theme_bw(base_size = 10) +
+    theme(
+      plot.title      = element_text(size = 9, face = "bold"),
+      plot.subtitle   = element_text(size = 8, colour = "grey20"),
+      plot.caption    = element_text(size = 6, colour = "grey50", hjust = 0),
+      legend.position = c(0.98, 0.02),
+      legend.justification = c(1, 0),
+      legend.background = element_rect(fill = "grey20", colour = "grey40",
+                                       linewidth = 0.3),
+      legend.title    = element_text(size = 8, colour = "white", hjust = 0.5),
+      legend.text     = element_text(size = 7.5, colour = "white"),
+      legend.key      = element_rect(fill = "grey20"),
+      axis.text       = element_blank(),
+      axis.ticks      = element_blank(),
+      panel.grid      = element_line(colour = "grey70", linewidth = 0.15),
+      panel.border    = element_rect(colour = "grey40")
+    )
+}
+
+# Build four panels
+p_sea <- zoom_map(
+  rast = r_zoom_sea,
+  xlim = c(95, 135), ylim = c(-5, 25),
+  title    = "Southeast Asia",
+  subtitle = "Singapore, Philippines, Indonesia, Vietnam"
+)
+
+p_med <- zoom_map(
+  rast = r_zoom_med,
+  xlim = c(-5, 22), ylim = c(36, 48),
+  title    = "Mediterranean",
+  subtitle = "France, Italy, Portugal"
+)
+
+p_carib <- zoom_map(
+  rast = r_zoom_carib,
+  xlim = c(-90, -60), ylim = c(10, 30),
+  title    = "Caribbean",
+  subtitle = "Jamaica, USVI, Netherlands Antilles, Curaçao, Mexico, Florida"
+)
+
+p_ne_usa <- zoom_map(
+  rast = r_zoom_neusa,
+  xlim = c(-78, -65), ylim = c(34, 46),
+  title    = "Northeast USA",
+  subtitle = "Mid-Atlantic and New England — seagrass, oyster bed, saltmarsh sites"
+)
+
+# 2x2 panel
+library(patchwork)
+
+regional_panel <- (p_sea | p_med) / (p_carib | p_ne_usa) +
+  plot_annotation(
+    title    = "Regional detail: Danovaro zero-coded sites vs. Halpern 2015 Cumulative Impact Index",
+    subtitle = paste0(
+      "Hollow white circles = bilinear score = 0 (land/NA placement or genuinely low-impact sites)  |  ",
+      "Small solid dots = bilinear score > 0\n",
+      "Points classified using bilinear interpolation to match Danovaro/ArcGIS extraction method\n",
+      "Note: the Halpern layer is known to underestimate nearshore impact due to habitat data gaps ",
+      "and ecosystem-type scoring — making these errors more, not less, conservative"
+    ),
+    caption = paste0(
+      "Halpern raster: doi:10.5063/F19Z92TW — Package 5: all 19 stressors, 2013\n",
+      "Restoration sites: Danovaro et al. (2025) Supplementary Dataset 1  |  ",
+      "Impossible values excluded (n=1, impact=39542 in Tanzania)"
+    ),
+    theme = theme(
+      plot.title    = element_text(size = 11, face = "bold"),
+      plot.subtitle = element_text(size = 8,  colour = "grey20", lineheight = 1.3),
+      plot.caption  = element_text(size = 7,  colour = "grey50", hjust = 0)
+    )
+  )
+
+regional_panel
+
+ggsave(file.path(output_dir, "danovaro_regional_maps.png"),
+       regional_panel, width = 14, height = 10, dpi = 200)
+
+# Individual saves
+ggsave(file.path(output_dir, "map_SEAsia.png"),        p_sea,    width=7, height=5.5, dpi=200)
+ggsave(file.path(output_dir, "map_Mediterranean.png"), p_med,    width=7, height=5.5, dpi=200)
+ggsave(file.path(output_dir, "map_Caribbean.png"),     p_carib,  width=7, height=5.5, dpi=200)
+ggsave(file.path(output_dir, "map_NE_USA.png"),        p_ne_usa, width=7, height=5.5, dpi=200)
+cat("Regional maps saved.\n")
+```
+
+
+## 9b. Local zoom — on-land zero sites (Caribbean & Mediterranean)
+
+```{r local-zoom-maps, fig.width=12, fig.height=5}
+# crop_near() defined in chunk 9a — reused here with tighter buffer for local detail
+r_local_med <- crop_near(r, c(4.6, 6.2),       c(42.8, 43.7),  buf = 0.3)
+r_local_car <- crop_near(r, c(-81.8, -80.8), c(18.875, 19.625), buf = 0.3)
+
+local_zoom_map <- function(rast, xlim, ylim, title, subtitle) {
+  ggplot() +
+
+    geom_spatraster(data = rast, alpha = 0.92) +
+    scale_fill_gradientn(
+      colours  = c("#08306b","#2171b5","#6baed6",
+                   "#74c476","#fd8d3c","#e31a1c","#67000d"),
+      na.value = "grey75",
+      limits   = c(0, 8),
+      oob      = scales::squish,
+      name     = "Cumulative\nImpact Index\n(Halpern 2015)",
+      breaks   = c(0, 2, 4, 6, 8),
+      labels   = c("0", "2", "4", "6", "≥8"),
+      guide    = guide_colorbar(barwidth = 1.2, barheight = 7,
+                                title.position = "top", title.hjust = 0.5,
+                                label.position = "right")
+    ) +
+
+    geom_polygon(data = world, aes(x = long, y = lat, group = group),
+                 fill = NA, colour = "grey70", linewidth = 0.90) +
+
+    # Score > 0 — dark dot with thin white outline
+    geom_point(
+      data  = sites_unique %>%
+        filter(point_type == "Score > 0",
+               lon >= xlim[1], lon <= xlim[2],
+               lat >= ylim[1], lat <= ylim[2]),
+      aes(x = lon, y = lat),
+      shape = 21, fill = "grey10", colour = "white",
+      size = 2.0, stroke = 0.4
+    ) +
+
+    # Score = 0 — hollow white outline
+    geom_point(
+      data  = sites_unique %>%
+        filter(point_type == "Score = 0",
+               lon >= xlim[1], lon <= xlim[2],
+               lat >= ylim[1], lat <= ylim[2]),
+      aes(x = lon, y = lat),
+      shape = 21, fill = NA, colour = "white",
+      size = 3.5, stroke = 1.3
+    ) +
+
+    coord_sf(xlim = xlim, ylim = ylim, expand = FALSE) +
+
+    annotation_scale(
+      location   = "bl",
+      width_hint = 0.25,
+      style      = "bar",
+      text_col   = "white",
+      bar_cols   = c("grey30", "grey80"),
+      line_col   = "white",
+      pad_x      = unit(0.25, "cm"),
+      pad_y      = unit(0.25, "cm")
+    ) +
+
+    labs(
+      title    = title,
+      subtitle = subtitle,
+      x = NULL, y = NULL,
+      caption  = paste0(
+        "Raster at native ~1 km resolution, nearest-neighbour projection  |  Grey = land (Halpern raster NA)  |  ",
+        "Points classified by bilinear interpolation (Danovaro/ArcGIS method)  |  ",
+        "Hollow white = bilinear score = 0  |  Solid dot = bilinear score > 0"
+      )
+    ) +
+
+    theme_bw(base_size = 10) +
+    theme(
+      plot.title    = element_text(size = 9, face = "bold"),
+      plot.subtitle = element_text(size = 8, colour = "grey20"),
+      plot.caption  = element_text(size = 6, colour = "grey50", hjust = 0),
+      legend.position      = c(0.98, 0.02),
+      legend.justification = c(1, 0),
+      legend.background    = element_rect(fill = "grey20", colour = "grey40",
+                                          linewidth = 0.3),
+      legend.title  = element_text(size = 8, colour = "white", hjust = 0.5),
+      legend.text   = element_text(size = 7.5, colour = "white"),
+      legend.key    = element_rect(fill = "grey20"),
+      axis.text     = element_text(size = 7, colour = "grey50"),
+      axis.ticks    = element_line(colour = "grey50"),
+      panel.grid    = element_line(colour = "grey70", linewidth = 0.15),
+      panel.border  = element_rect(colour = "grey40")
+    )
+}
+
+# ── Hardcoded bounds — matched for similar panel aspect ratios ────────────────
+# Med:  5° lon × 2.5° lat at ~43°N  →  ~3.67 × 2.5 distance units (1.47:1)
+# Carib: 2.5° lon × 1.6° lat at ~19.8°N → ~2.36 × 1.6 distance units (1.47:1)
+
+p_med_local <- local_zoom_map(
+  rast     = r_local_med,
+  xlim     = c(4.6, 6.2),
+  ylim     = c(42.8, 43.7),
+  title    = "Mediterranean — France coast (local zoom)",
+  subtitle = NULL
+)
+
+p_car_local <- local_zoom_map(
+  rast     = r_local_car,
+  xlim     = c(-81.8, -80.8),
+  ylim     = c(18.875, 19.625),
+  title    = "Caribbean — local zoom",
+  subtitle = NULL
+)
+
+local_panel <- (p_med_local | p_car_local) +
+  plot_annotation(
+    title    = "Local zoom: zero-score sites on land — raster NA confirms misplacement",
+    subtitle = paste0(
+      "Grey cells = land (Halpern raster NA).  ",
+      "A site plotted on a grey cell falls on land, directly explaining the zero bilinear score.\n",
+      "Hollow white circle = bilinear score = 0  |  Small solid dot = bilinear score > 0  |  ",
+      "Classification uses bilinear interpolation (Danovaro/ArcGIS method)"
+    ),
+    theme = theme(
+      plot.title    = element_text(size = 11, face = "bold"),
+      plot.subtitle = element_text(size = 8,  colour = "grey20", lineheight = 1.3)
+    )
+  )
+
+local_panel
+
+ggsave(file.path(output_dir, "map_local_zeros.png"),
+       local_panel, width = 14, height = 6, dpi = 200)
+ggsave(file.path(output_dir, "map_local_Med_France.png"), p_med_local, width = 7, height = 5.5, dpi = 200)
+ggsave(file.path(output_dir, "map_local_Caribbean.png"),  p_car_local, width = 7, height = 5.5, dpi = 200)
+cat("Local zoom maps saved.\n")
+```
+
+
+---
+
+## 9c. Publication Figure — Response to Danovaro et al.
+
+**Panel E — data and exclusions.** The scatter plot uses bilinear interpolation scores
+extracted from the Halpern 2015 raster at each restoration site, matching the method
+described in Danovaro et al. (Supplementary Methods: ArcGIS bilinear resampling).
+Sites where the extracted bilinear score equals zero are excluded; as panels C and D
+demonstrate, these zero scores arise from land or raster-NA placement rather than
+genuinely low cumulative impact. The regression therefore tests whether, among
+correctly georeferenced ocean sites with a valid non-zero Halpern score, cumulative
+human impact predicts restoration survival (% survival, Danovaro Supplementary Dataset 1).
+
+```{r pub-figure, fig.width = 14, fig.height = 12}
+# ── Panel A: Caribbean regional ───────────────────────────────────────────────
+# No symbol legend (moved to C). Red box = exact extent of panel C.
+# Cropped to ~27° × 16° to better match Mediterranean panel size.
+pub_A <- p_carib +
+  labs(title = NULL, subtitle = NULL, caption = NULL,
+       x = "Longitude", y = "Latitude") +
+  annotate("rect",
+           xmin = -81.6, xmax = -80.6, ymin = 18.875, ymax = 19.625,
+           fill = NA, colour = "red", linewidth = 1.0) +
+  coord_sf(xlim = c(-90, -61), ylim = c(10, 26), expand = FALSE) +
+  theme(legend.position = "none",
+        plot.tag.position = c(0, 1),
+        plot.margin = margin(1, 4, 1, 1, "mm"),
+        axis.text.x = element_text(size = 6, colour = "grey40"),
+        axis.text.y = element_text(size = 6, colour = "grey40"),
+        axis.ticks   = element_line(colour = "grey60", linewidth = 0.3))
+
+# ── Panel B: Mediterranean regional ───────────────────────────────────────────
+# No legend. Red box = exact extent of panel D.
+pub_B <- p_med +
+  labs(title = NULL, subtitle = NULL, caption = NULL,
+       x = "Longitude", y = "Latitude") +
+  annotate("rect",
+           xmin = 4.6, xmax = 6.2, ymin = 42.8, ymax = 43.7,
+           fill = NA, colour = "red", linewidth = 1.0) +
+  coord_sf(xlim = c(-5, 22), ylim = c(36, 48), expand = FALSE) +
+  theme(legend.position = "none",
+        plot.margin = margin(1, 1, 1, 4, "mm"),
+        plot.tag.position = c(-0.04, 1),
+        axis.text.x = element_text(size = 6, colour = "grey40"),
+        axis.text.y = element_text(size = 6, colour = "grey40"),
+        axis.ticks   = element_line(colour = "grey60", linewidth = 0.3))
+
+# ── DIAGNOSTIC: which sites fall inside the C bounds? ────────────────────────
+cat("=== Sites inside C bounds (xlim -81.6 to -80.6, ylim 18.875 to 19.625) ===\n")
+sites_in_C <- sites_unique %>%
+  filter(lon >= -81.6, lon <= -80.6, lat >= 18.875, lat <= 19.625) %>%
+  select(lon, lat, point_type, halpern_bilinear, halpern_extent, impact_danovaro)
+print(sites_in_C)
+cat(sprintf("\nScore = 0 sites in C: %d\n", sum(sites_in_C$point_type == "Score = 0")))
+cat(sprintf("Score > 0 sites in C: %d\n", sum(sites_in_C$point_type == "Score > 0")))
+
+# Also check a wider buffer to catch near-misses
+cat("\n=== Sites within 0.5° buffer of C bounds ===\n")
+sites_near_C <- sites_unique %>%
+  filter(lon >= -82.51, lon <= -80.51, lat >= 18.24, lat <= 20.20,
+         point_type == "Score = 0") %>%
+  select(lon, lat, point_type, halpern_bilinear, halpern_extent, impact_danovaro)
+print(sites_near_C)
+
+# ── Panel C: Caribbean local — dot legend top-left, colorbar bottom-right ─────
+# Map extent: xlim(-81.6, -80.6), ylim(18.875, 19.625) → 1.0° × 0.75° (same as D)
+pub_C <- p_car_local +
+  labs(title = NULL, subtitle = NULL, caption = NULL,
+       x = "Longitude", y = "Latitude") +
+  coord_sf(xlim = c(-81.6, -80.6), ylim = c(18.875, 19.625), expand = FALSE) +
+  guides(fill = guide_colorbar(barwidth = 0.8, barheight = 5,
+                               title.position = "top", title.hjust = 0.5,
+                               label.position = "right")) +
+  annotate("rect",
+           xmin = -80.935, xmax = -80.615,
+           ymin =  19.490, ymax =  19.625,
+           fill = "grey90", colour = "grey50", linewidth = 0.3, alpha = 0.92) +
+  annotate("point", x = -80.890, y = 19.595,
+           shape = 21, fill = "grey10", colour = "white", size = 1.8, stroke = 0.5) +
+  annotate("text",  x = -80.835, y = 19.595,
+           hjust = 0, size = 2.0, colour = "grey10",
+           label = "Score > 0") +
+  annotate("point", x = -80.890, y = 19.520,
+           shape = 21, fill = NA, colour = "white", size = 2.5, stroke = 1.1) +
+  annotate("text",  x = -80.835, y = 19.520,
+           hjust = 0, size = 2.0, colour = "grey10",
+           label = "Score = 0") +
+  geom_point(
+    data  = sites_unique %>% filter(point_type == "Score > 0"),
+    aes(x = lon, y = lat),
+    shape = 21, fill = "grey10", colour = "white",
+    size = 2.0, stroke = 0.4
+  ) +
+  theme(legend.position      = c(0.98, 0.02),
+        legend.justification = c(1, 0),
+        legend.background    = element_rect(fill = "grey20", colour = "grey40",
+                                            linewidth = 0.3),
+        legend.title  = element_text(size = 7, colour = "white", hjust = 0.5),
+        legend.text   = element_text(size = 6.5, colour = "white"),
+        legend.key    = element_rect(fill = "grey20"),
+        plot.tag.position = c(0, 1),
+        plot.margin = margin(1, 4, 1, 1, "mm"),
+        axis.text.x = element_text(size = 6, colour = "grey40"),
+        axis.text.y = element_text(size = 6, colour = "grey40"),
+        axis.ticks   = element_line(colour = "grey60", linewidth = 0.3))
+
+# ── Panel D: Mediterranean local — no legend ──────────────────────────────────
+pub_D <- p_med_local +
+  labs(title = NULL, subtitle = NULL, caption = NULL,
+       x = "Longitude", y = "Latitude") +
+  theme(legend.position = "none",
+        plot.tag.position = c(0, 1),
+        plot.margin = margin(1, 1, 1, 4, "mm"),
+        axis.text.x = element_text(size = 6, colour = "grey40"),
+        axis.text.y = element_text(size = 6, colour = "grey40"),
+        axis.ticks   = element_line(colour = "grey60", linewidth = 0.3))
+
+# ── Scatter plots ─────────────────────────────────────────────────────────────
+# Re-fit with survival as dependent variable (Y-axis).
+# reg1_dat uses halpern_bilinear (Danovaro method); reg2_dat uses halpern_nearest.
+# Both datasets already exclude survival > 100 (filtered in chunk 7b).
+lm_e <- lm(survival_pct ~ halpern_bilinear, data = reg1_dat)
+
+fmt_p_plain <- function(p) if (p < 0.001) "p < 0.001" else sprintf("p = %.3f", p)
+
+annot_e <- sprintf("n = %d   R\u00b2 = %.3f\n%s",
+                   nrow(reg1_dat),
+                   summary(lm_e)$r.squared,
+                   fmt_p_plain(summary(lm_e)$coefficients[2, 4]))
+
+scatter_theme <- theme_bw(base_size = 11) +
+  theme(panel.grid.minor    = element_blank(),
+        plot.margin          = margin(3, 5, 3, 3, "mm"),
+        plot.tag.position    = c(0, 1))
+
+# Panel E: bilinear extraction — Danovaro method (zeros excluded)
+pub_E <- ggplot(reg1_dat, aes(x = halpern_bilinear, y = survival_pct)) +
+  geom_point(colour = "steelblue", alpha = 0.45, size = 1.5) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dotted",
+              colour = "black", linewidth = 0.9) +
+  annotate("label",
+           x = Inf, y = Inf, hjust = 1.05, vjust = 1.3,
+           size = 3, colour = "grey20", fill = "white",
+           label.size = 0.25, label.padding = unit(0.3, "lines"),
+           lineheight = 1.4, label = annot_e) +
+  scale_x_continuous(limits = c(0, NA)) +
+  labs(x = "Global Cumulative Impact Index",
+       y = "Survival (%)") +
+  scatter_theme
+
+# ── Assemble 3 × 2 panel figure ───────────────────────────────────────────────
+fig_pub <- (pub_A | pub_B) / (pub_C | pub_D) / pub_E +
+  plot_annotation(tag_levels = "A") &
+  theme(plot.tag = element_text(size = 13, face = "bold",
+                                margin = margin(0, 2, 0, 0, "mm")))
+
+fig_pub
+
+ggsave(file.path(output_dir, "fig_response_publication.png"),
+       fig_pub, width = 183, height = 220, units = "mm", dpi = 300)
+ggsave(file.path(output_dir, "fig_response_publication.pdf"),
+       fig_pub, width = 183, height = 220, units = "mm")
+cat("Publication figure saved (PNG + PDF).\n")
+```
+
+---
+
+# 10. Power Analysis
+
+Danovaro et al. report significant relationships between restoration success
+(% survival) and three continuous predictors: (1) cumulative human impact index,
+(2) years since restoration (delta_years), and (3) spatial extent of intervention.
+This section assesses whether the sample sizes used in those analyses provide
+adequate statistical power to detect effects of meaningful magnitude.
+
+Power is calculated for Pearson correlations using `pwr::pwr.r.test()` (two-sided,
+α = 0.05). The benchmark effect size is r = 0.30 (medium; Cohen 1988), widely
+accepted as the minimum ecologically meaningful correlation in restoration
+meta-analyses (Hemphill 2003; Gignac & Szodorai 2016). The conventional power
+threshold is 80% (Cohen 1988).
+
+```{r power-setup}
+# Rows with survival data and each predictor available
+power_df <- results %>% filter(!is.na(survival_pct))
+
+n_impact <- sum(!is.na(power_df$impact_danovaro))
+n_years  <- sum(!is.na(power_df$delta_years))
+n_extent <- sum(!is.na(power_df$extent_m2))
+
+# Minimum n required for 80% power at r = 0.30 (medium effect)
+n_needed <- ceiling(pwr.r.test(r = 0.30, sig.level = 0.05,
+                                power = 0.80, alternative = "two.sided")$n)
+
+cat("Sample sizes available per predictor (rows with survival data):\n")
+cat(sprintf("  Cumulative impact:        n = %d\n", n_impact))
+cat(sprintf("  Years since restoration:  n = %d\n", n_years))
+cat(sprintf("  Spatial extent:           n = %d\n", n_extent))
+cat(sprintf("\nMinimum n for 80%% power at r = 0.30: n = %d\n", n_needed))
+```
+
+# 10.b power summary table
+
+```{r power-summary-table}
+r_vals <- c(0.10, 0.20, 0.30, 0.40, 0.50)
+
+predictors_list <- list(
+  list(label = "Cumulative human impact", n = n_impact),
+  list(label = "Years since restoration", n = n_years),
+  list(label = "Spatial extent",          n = n_extent)
+)
+
+# Power at each effect size for each predictor
+power_full <- bind_rows(lapply(predictors_list, function(p) {
+  pwr_vals <- sapply(r_vals, function(r)
+    sprintf("%.0f%%",
+      pwr.r.test(n = p$n, r = r, sig.level = 0.05,
+                 alternative = "two.sided")$power * 100))
+  tibble(Predictor = p$label, n = p$n) %>%
+    bind_cols(setNames(as.list(pwr_vals), sprintf("r=%.2f", r_vals)))
+}))
+
+# n required for 80% power — formatted as plain integers, not percentages
+n_required <- sapply(r_vals, function(r)
+  ceiling(pwr.r.test(r = r, sig.level = 0.05,
+                     power = 0.80, alternative = "two.sided")$n))
+
+n_req_row <- tibble(
+  Predictor = "— n needed for 80% power —",
+  n         = NA_integer_
+) %>%
+  bind_cols(setNames(as.list(as.character(n_required)),
+                     sprintf("r=%.2f", r_vals)))
+
+power_display <- bind_rows(power_full, n_req_row)
+
+# Print with readable column names
+power_display %>%
+  rename(
+    `Predictor`              = Predictor,
+    `n`                      = n,
+    `Small\n(r=0.10)`        = `r=0.10`,
+    `Small-med\n(r=0.20)`    = `r=0.20`,
+    `Medium\n(r=0.30)`       = `r=0.30`,
+    `Med-large\n(r=0.40)`    = `r=0.40`,
+    `Large\n(r=0.50)`        = `r=0.50`
+  )
+
+# ── Plain-English summary ─────────────────────────────────────────────────────
+cat("\nConventional 80% power threshold (Cohen 1988).\n\n")
+
+cat("Power at medium effect (r = 0.30):\n")
+for (p in predictors_list) {
+  pwr_med <- pwr.r.test(n = p$n, r = 0.30, sig.level = 0.05,
+                         alternative = "two.sided")$power * 100
+  cat(sprintf("  %-28s n = %d  →  %.0f%% power  %s\n",
+      p$label, p$n, pwr_med,
+      ifelse(pwr_med >= 80, "✓ adequate", "✗ below 80%")))
+}
+
+cat("\nPower at small effect (r = 0.10) — n required = 782:\n")
+for (p in predictors_list) {
+  pwr_small <- pwr.r.test(n = p$n, r = 0.10, sig.level = 0.05,
+                           alternative = "two.sided")$power * 100
+  shortfall <- n_required[1] - p$n
+  cat(sprintf("  %-28s n = %d  →  %.0f%% power  (shortfall: %d obs)\n",
+      p$label, p$n, pwr_small, shortfall))
+}
+
+cat(sprintf("\nConventional 80%% power threshold (Cohen 1988).\n\n"))
+
+cat("Power at medium effect (r = 0.30):\n")
+for (p in predictors_list) {
+  pwr_med <- pwr.r.test(n = p$n, r = 0.30, sig.level = 0.05,
+                         alternative = "two.sided")$power * 100
+  cat(sprintf("  %-28s n = %d  →  %.0f%% power  %s\n",
+      p$label, p$n, pwr_med,
+      ifelse(pwr_med >= 80, "✓ adequate", "✗ below 80%")))
+}
+
+cat("\nPower at small effect (r = 0.10) — n required = 782:\n")
+for (p in predictors_list) {
+  pwr_small <- pwr.r.test(n = p$n, r = 0.10, sig.level = 0.05,
+                           alternative = "two.sided")$power * 100
+  shortfall <- n_required[1] - p$n
+  cat(sprintf("  %-28s n = %d  →  %.0f%% power  (shortfall: %d obs)\n",
+      p$label, p$n, pwr_small, shortfall))
+}
+
+cat(paste0(
+  "\nKey finding: all three predictors are adequately powered (>80%) to\n",
+  "detect MEDIUM or larger effects (r >= 0.30), but underpowered to detect\n",
+  sprintf("SMALL effects (r = 0.10), which would require n = %d observations.\n", n_required[1]),
+  "The critical limitation is therefore not sample size per se, but\n",
+  "range restriction — clustering of predictors prevents detection of\n",
+  "gradients even with nominally adequate n.\n"
+))
+```
+
+
+
+# 10.c power distribution plots
+```{r power-panel-plot, fig.width=11, fig.height=4}
+# ── Build power curves for the three predictors ───────────────────────────────
+r_seq <- seq(0.01, 0.60, by = 0.005)
+
+predictors <- list(
+  list(n = n_impact, label = "Cumulative\nhuman impact",  panel = "A"),
+  list(n = n_years,  label = "Years since\nrestoration",  panel = "B"),
+  list(n = n_extent, label = "Spatial\nextent",           panel = "C")
+)
+
+curve_df <- bind_rows(lapply(predictors, function(p) {
+  pwr_vals <- sapply(r_seq, function(r)
+    pwr.r.test(n = p$n, r = r, sig.level = 0.05,
+               alternative = "two.sided")$power * 100)
+  power_at_medium <- pwr.r.test(n = p$n, r = 0.30, sig.level = 0.05,
+                                 alternative = "two.sided")$power * 100
+  data.frame(
+    panel           = p$panel,
+    label           = p$label,
+    n               = p$n,
+    r               = r_seq,
+    power_pct       = pwr_vals,
+    power_at_medium = power_at_medium
+  )
+}))
+
+# Panel labels: "Panel A  Cumulative human impact  (n = XX)"
+curve_df <- curve_df %>%
+  mutate(
+    facet_label = sprintf(
+      "(%s) %s    n = %d  ·  power at r = 0.30: %.0f%%  ·  need n = %d for 80%%",
+      panel, label, n, power_at_medium, n_needed
+    ),
+    facet_label = gsub("\n", " ", facet_label)
+  )
+
+# Reorder facets A → B → C
+curve_df$facet_label <- factor(
+  curve_df$facet_label,
+  levels = unique(curve_df$facet_label[order(curve_df$panel)])
+)
+
+# Annotation data (one row per panel — placed inside each facet)
+annot_df <- curve_df %>%
+  group_by(facet_label, n, power_at_medium) %>%
+  slice(1) %>%
+  ungroup() %>%
+  mutate(
+    annot = sprintf(
+      "n = %d\nPower at r = 0.30: %.0f%%\nNeed n = %d for 80%%",
+      n, power_at_medium, n_needed
+    )
+  )
+
+ggplot(curve_df, aes(x = r, y = power_pct)) +
+
+  # Shaded inadequate zone
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 80,
+           fill = "#fff3e0", alpha = 0.6) +
+
+  # Power curve
+  geom_line(colour = "#1565C0", linewidth = 1.1) +
+
+  # 80% threshold
+  geom_hline(yintercept = 80, linetype = "dashed",
+             colour = "black", linewidth = 0.7) +
+
+  # Medium effect benchmark
+  geom_vline(xintercept = 0.30, linetype = "dotted",
+             colour = "#C62828", linewidth = 0.8) +
+
+  # In-panel annotation box
+  geom_label(
+    data    = annot_df,
+    aes(x = 0.52, y = 18, label = annot),
+    hjust   = 1, vjust = 0,
+    size    = 3, lineheight = 1.3,
+    colour  = "grey20",
+    fill    = "white",
+    label.size = 0.3,
+    label.padding = unit(0.35, "lines")
+  ) +
+
+  # Axis labels
+  annotate("text", x = 0.10, y = 3, label = "small\nr=0.10",
+           size = 2.5, colour = "grey50", hjust = 0.5, lineheight = 0.9) +
+  annotate("text", x = 0.30, y = 3, label = "medium\nr=0.30",
+           size = 2.5, colour = "#C62828", hjust = 0.5, lineheight = 0.9,
+           fontface = "bold") +
+  annotate("text", x = 0.50, y = 3, label = "large\nr=0.50",
+           size = 2.5, colour = "grey50", hjust = 0.5, lineheight = 0.9) +
+
+  facet_wrap(~ facet_label, nrow = 1) +
+
+  scale_x_continuous(breaks = c(0.10, 0.20, 0.30, 0.40, 0.50),
+                     labels = c("0.10","0.20","0.30","0.40","0.50"),
+                     limits = c(0.01, 0.60)) +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20),
+                     labels = function(x) paste0(x, "%")) +
+
+  labs(
+    title   = "Statistical power for Pearson correlations — Danovaro et al. (2025)",
+    x       = "Effect size (Pearson r)",
+    y       = "Statistical power",
+    caption = paste0(
+      "Two-sided test, α = 0.05 · pwr::pwr.r.test() (Champely et al. 2020)\n",
+      "Effect size benchmarks: Cohen (1988). Medium r = 0.30 is the minimum ",
+      "ecologically meaningful threshold (Hemphill 2003; Gignac & Szodorai 2016).\n",
+      "Orange shading = underpowered region (<80%). Red dotted line = medium ",
+      "effect (r = 0.30). n needed for 80% power at r = 0.30: n = ", n_needed, "."
+    )
+  ) +
+  theme_bw(base_size = 11) +
+  theme(
+    strip.text       = element_text(size = 8.5, face = "bold", lineheight = 1.2),
+    strip.background = element_rect(fill = "#e8edf2", colour = "grey70"),
+    plot.title       = element_text(size = 12, face = "bold"),
+    plot.caption     = element_text(size = 7.5, colour = "grey40",
+                                    hjust = 0, lineheight = 1.3),
+    panel.grid.minor = element_blank(),
+    axis.text        = element_text(size = 9)
+  )
+```
+
+```{r power-save}
+ggsave(file.path(output_dir, "power_analysis_3panel.png"),
+       width = 11, height = 4, dpi = 200)
+cat("Saved: power_analysis_3panel.png\n")
+```
+
+```{r distribution-histograms, fig.width = 11, fig.height = 4.5}
+# ── Compute summary stats per predictor ───────────────────────────────────────
+dist_df <- results %>% filter(!is.na(survival_pct))
+
+# Years since restoration
+yrs  <- dist_df$delta_years[!is.na(dist_df$delta_years)]
+yrs_med    <- median(yrs)
+yrs_iqr    <- IQR(yrs)
+yrs_q1     <- quantile(yrs, 0.25)
+yrs_q3     <- quantile(yrs, 0.75)
+yrs_pct_u2 <- 100 * mean(yrs <= 2)
+yrs_n      <- length(yrs)
+
+# Cumulative impact
+imp  <- dist_df$impact_danovaro[!is.na(dist_df$impact_danovaro) &
+                                  dist_df$impact_danovaro > 0]   # exclude zero-coded errors
+imp_med    <- median(imp)
+imp_iqr    <- IQR(imp)
+imp_q1     <- quantile(imp, 0.25)
+imp_q3     <- quantile(imp, 0.75)
+# Gini-like concentration: % of obs in lower tercile of valid range (0–15.4)
+imp_low_thresh <- 15.4 / 3      # lower tercile cutoff (~5.1)
+imp_pct_low    <- 100 * mean(imp < imp_low_thresh)
+imp_n          <- length(imp)
+
+# Spatial extent (log10 scale)
+ext  <- dist_df$extent_m2[!is.na(dist_df$extent_m2) & dist_df$extent_m2 > 0]
+ext_med    <- median(ext)
+ext_iqr    <- IQR(ext)
+ext_q1     <- quantile(ext, 0.25)
+ext_q3     <- quantile(ext, 0.75)
+ext_pct_small <- 100 * mean(ext < 10000)   # < 1 ha
+ext_n         <- length(ext)
+
+cat("=== Predictor distribution summary ===\n\n")
+cat(sprintf("Years since restoration (n=%d):\n", yrs_n))
+cat(sprintf("  Median: %.1f yr  |  IQR: %.1f – %.1f yr\n", yrs_med, yrs_q1, yrs_q3))
+cat(sprintf("  %%.observed within 2 years: %.0f%%\n", yrs_pct_u2))
+
+cat(sprintf("\nCumulative impact — valid scores only (n=%d):\n", imp_n))
+cat(sprintf("  Median: %.2f  |  IQR: %.2f – %.2f\n", imp_med, imp_q1, imp_q3))
+cat(sprintf("  %%.observed in lower tercile (<%.1f): %.0f%%\n",
+            imp_low_thresh, imp_pct_low))
+
+cat(sprintf("\nSpatial extent (n=%d):\n", ext_n))
+cat(sprintf("  Median: %.0f m²  |  IQR: %.0f – %.0f m²\n", ext_med, ext_q1, ext_q3))
+cat(sprintf("  %%.observed < 1 ha (10,000 m²): %.0f%%\n", ext_pct_small))
+
+# ── Panel A: Years since restoration ─────────────────────────────────────────
+annot_yrs <- sprintf(
+  "n = %d\nMedian = %.1f yr\nIQR = %.1f\u2013%.1f yr\n%.0f%% measured within 2 years",
+  yrs_n, yrs_med, yrs_q1, yrs_q3, yrs_pct_u2)
+
+# x-axis cap: 95th percentile so the long tail doesn't compress the main data
+x_cap_yrs <- quantile(yrs, 0.95)
+n_clipped  <- sum(yrs > x_cap_yrs)
+
+p_yrs <- ggplot(data.frame(x = pmin(yrs, x_cap_yrs)), aes(x = x)) +
+  # Orange shading for ≤ 2 yr zone
+  annotate("rect", xmin = -Inf, xmax = 2,
+           ymin = -Inf, ymax = Inf,
+           fill = "#FFF3E0", alpha = 0.9) +
+  geom_histogram(binwidth = 1, fill = "#1565C0", colour = "white",
+                 linewidth = 0.3, boundary = 0) +
+  # Median line
+  geom_vline(xintercept = yrs_med, linetype = "dashed",
+             colour = "#C62828", linewidth = 0.9) +
+  # IQR shading — only if IQR wide enough to see; skip if Q1 == Q3
+  {if (yrs_q3 > yrs_q1 + 0.1)
+    annotate("rect", xmin = yrs_q1, xmax = yrs_q3,
+             ymin = -Inf, ymax = Inf,
+             fill = "#1565C0", alpha = 0.15)
+  } +
+  # "X% ≤ 2 yr" label inside orange zone, near top-left
+  annotate("text",
+           x = 1, y = Inf,
+           label = sprintf("%.0f%%\n\u2264 2 yr", yrs_pct_u2),
+           hjust = 0.5, vjust = 1.4,
+           size = 3.5, colour = "#E65100", fontface = "bold",
+           lineheight = 0.9) +
+  # Stats box — anchored top-right inside the capped window
+  annotate("label",
+           x = x_cap_yrs * 0.98, y = Inf,
+           label = annot_yrs,
+           hjust = 1, vjust = 1.3,
+           size = 2.8, lineheight = 1.3,
+           fill = "white", label.size = 0.25) +
+  scale_x_continuous(
+    limits = c(0, x_cap_yrs),
+    breaks = seq(0, x_cap_yrs, by = 2)
+  ) +
+  labs(
+    title   = "(A) Years since restoration",
+    x       = "Years since restoration",
+    y       = "Number of observations",
+    caption = sprintf(
+      "X-axis capped at 95th percentile (%.0f yr); %d observation(s) beyond cap not shown.\nOrange = \u22642 yr zone. Dashed line = median. Blue band = IQR.",
+      x_cap_yrs, n_clipped)
+  ) +
+  theme_bw(base_size = 11) +
+  theme(plot.title       = element_text(face = "bold", size = 11),
+        plot.caption     = element_text(size = 7, colour = "grey50"),
+        panel.grid.minor = element_blank()) 
+
+# ── Panel B: Cumulative impact (valid scores only) ────────────────────────────
+annot_imp <- sprintf(
+  "n = %d (zeros excluded)\nMedian = %.2f\nIQR = %.2f – %.2f\n%.0f%% in lower tercile (<%.1f)",
+  imp_n, imp_med, imp_q1, imp_q3, imp_pct_low, imp_low_thresh)
+
+p_imp <- ggplot(data.frame(x = imp), aes(x = x)) +
+  annotate("rect", xmin = -Inf, xmax = imp_low_thresh, ymin = -Inf, ymax = Inf,
+           fill = "#FFF3E0", alpha = 0.8) +
+  geom_histogram(bins = 30, fill = "#2E7D32", colour = "white",
+                 linewidth = 0.3) +
+  geom_vline(xintercept = imp_med, linetype = "dashed",
+             colour = "#C62828", linewidth = 0.8) +
+  annotate("rect",
+           xmin = imp_q1, xmax = imp_q3,
+           ymin = -Inf,   ymax = Inf,
+           fill = "#2E7D32", alpha = 0.12) +
+  geom_vline(xintercept = imp_low_thresh, linetype = "dotted",
+             colour = "#E65100", linewidth = 0.7) +
+  annotate("text", x = imp_low_thresh / 2, y = Inf,
+           label = sprintf("%.0f%%\n< %.1f", imp_pct_low, imp_low_thresh),
+           hjust = 0.5, vjust = 1.4, size = 3.2,
+           colour = "#E65100", fontface = "bold") +
+  annotate("label", x = 15.4 * 0.6, y = Inf,
+           label = annot_imp, hjust = 0, vjust = 1.3,
+           size = 2.8, lineheight = 1.3, fill = "white", label.size = 0.25) +
+  scale_x_continuous(limits = c(0, 15.4), breaks = seq(0, 15, 3)) +
+  labs(title = "(B) Cumulative human impact index",
+       x = "Halpern cumulative impact score",
+       y = "Number of observations",
+       caption = "Orange shading = lower tercile of valid range (0–15.4). Zero-coded observations excluded (n=158).") +
+  theme_bw(base_size = 11) +
+  theme(plot.title   = element_text(face = "bold", size = 11),
+        plot.caption = element_text(size = 7, colour = "grey50"),
+        panel.grid.minor = element_blank())
+
+# ── Panel C: Spatial extent (log10 scale) ────────────────────────────────────
+annot_ext <- sprintf(
+  "n = %d\nMedian = %.0f m²\nIQR = %.0f – %.0f m²\n%.0f%% < 1 ha",
+  ext_n, ext_med, ext_q1, ext_q3, ext_pct_small)
+
+p_ext <- ggplot(data.frame(x = ext), aes(x = x)) +
+  annotate("rect", xmin = -Inf, xmax = 10000, ymin = -Inf, ymax = Inf,
+           fill = "#FFF3E0", alpha = 0.8) +
+  geom_histogram(bins = 30, fill = "#6A1B9A", colour = "white",
+                 linewidth = 0.3) +
+  geom_vline(xintercept = ext_med, linetype = "dashed",
+             colour = "#C62828", linewidth = 0.8) +
+  annotate("rect",
+           xmin = ext_q1, xmax = ext_q3,
+           ymin = -Inf,   ymax = Inf,
+           fill = "#6A1B9A", alpha = 0.12) +
+  annotate("label", x = Inf, y = Inf,
+           label = annot_ext, hjust = 1.05, vjust = 1.3,
+           size = 2.8, lineheight = 1.3, fill = "white", label.size = 0.25) +
+  scale_x_log10(
+    breaks = c(1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7),
+    labels = c("1", "10", "100", "1,000", "10,000\n(1 ha)",
+               "100,000", "1M", "10M")
+  ) +
+  labs(title = "(C) Spatial extent of intervention",
+       x = "Spatial extent (m², log scale)",
+       y = "Number of observations",
+       caption = "Orange shading = < 1 ha (10,000 m²). Dashed line = median. Blue band = IQR. Log₁₀ x-axis.") +
+  theme_bw(base_size = 11) +
+  theme(plot.title   = element_text(face = "bold", size = 11),
+        plot.caption = element_text(size = 7, colour = "grey50"),
+        panel.grid.minor = element_blank())
+
+# ── Assemble 3-panel figure ───────────────────────────────────────────────────
+library(patchwork)
+
+dist_panel <- p_yrs | p_imp | p_ext
+
+dist_panel <- dist_panel +
+  plot_annotation(
+    title    = "Predictor distributions — Danovaro et al. (2025)",
+    subtitle = paste0(
+      "Range restriction in all three predictors limits statistical power regardless of total sample size.\n",
+      "A correlation cannot detect a gradient that is not represented in the data."
+    ),
+    caption  = paste0(
+      "Rows with survival data only. Impact: zero-coded observations (n=158) excluded as data errors.\n",
+      "Orange shading highlights the range containing the majority of observations.\n",
+      "Dashed red line = median. Shaded band = IQR (middle 50% of observations)."
+    ),
+    theme = theme(
+      plot.title    = element_text(size = 12, face = "bold"),
+      plot.subtitle = element_text(size = 9,  colour = "grey20", lineheight = 1.3),
+      plot.caption  = element_text(size = 7.5, colour = "grey40", hjust = 0,
+                                   lineheight = 1.3)
+    )
+  )
+
+dist_panel
+
+ggsave(file.path(output_dir, "predictor_distributions.png"),
+       dist_panel, width = 13, height = 5, dpi = 200)
+cat("Saved: predictor_distributions.png\n")
+```
+
+---
+
+# 11. Optional: Reconstruct Cumulative Impact from Stressor Layers
+
+Set `eval=TRUE` to run. Requires individual rescaled stressor .tif files in
+`raster_dir`. Provides an independent check on the cumulative impact values.
+
+```{r reconstruct-cumulative, eval=FALSE}
+# Use all_tifs found during config, excluding the cumulative impact file itself
+stressor_files <- all_tifs[!all_tifs %in% cum_impact_file]
+stressor_files <- stressor_files[!grepl("cumul|total", basename(stressor_files),
+                                         ignore.case = TRUE)]
+cat(sprintf("Found %d individual stressor files\n", length(stressor_files)))
+
+stressor_stack    <- rast(stressor_files)
+cumulative_check  <- app(stressor_stack, sum, na.rm = TRUE)
+
+extracted_check           <- terra::extract(cumulative_check, pts_proj)
+results$halpern_reconstructed <- extracted_check[, 2]
+
+cat("Reconstructed cumulative scores (sum of stressor layers):\n")
+print(summary(results$halpern_reconstructed))
+
+cat(sprintf("\nCorrelation: reconstructed vs. direct cumulative raster: r = %.4f\n",
+    cor(results$halpern_extent, results$halpern_reconstructed,
+        use = "complete.obs")))
+```
+
+---
+
+*Generated by `halpern_extraction.Rmd` | Rmd knitted with knitr/rmarkdown*

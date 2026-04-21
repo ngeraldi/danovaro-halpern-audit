@@ -1,0 +1,767 @@
+"country","site","ecosystem","lat","lon","impact_danovaro","halpern_extent","impact_zero_in_danovaro","impact_neg_in_danovaro","impact_high_in_danovaro","survival_pct","delta_years","extent_m2"
+"Kuwait","Sulaibikhat Bay","mangroves",29.3,47.9,5.77,0,FALSE,FALSE,FALSE,89,4,1275
+"Italy","Capo Feto","seagrasses",37.6,12.5,4.29,6.05465984344482,FALSE,FALSE,FALSE,85,2.5,NA
+"Indonesia","Badi Island","seagrasses",-5,119.3,6.67,7.19299650192261,FALSE,FALSE,FALSE,91.9,1,57.6
+"Indonesia","Badi Island","seagrasses",-5,119.3,6.67,7.19299650192261,FALSE,FALSE,FALSE,74.1,1,57.6
+"Indonesia","Badi Island","seagrasses",-5,119.3,6.67,7.19299650192261,FALSE,FALSE,FALSE,84.1,1,57.6
+"Indonesia","Badi Island","seagrasses",-5,119.3,6.67,7.19299650192261,FALSE,FALSE,FALSE,101.9,1,57.6
+"Egypt","Hurgada","coral reefs",27.2,34,5.24,4.56927108764648,FALSE,FALSE,FALSE,10.7,NA,NA
+"Egypt","Hurgada","coral reefs",27.2,34,5.24,4.56927108764648,FALSE,FALSE,FALSE,13.8,NA,NA
+"Egypt","Hurgada","coral reefs",27.2,34,5.24,4.56927108764648,FALSE,FALSE,FALSE,10.7,NA,NA
+"Egypt","Hurgada","coral reefs",27.2,34,5.24,4.56927108764648,FALSE,FALSE,FALSE,21.4,NA,NA
+"Egypt","El-Fanadir","coral reefs",27.3,33.8,5.08,4.33694219589233,FALSE,FALSE,FALSE,71.4,1,NA
+"Egypt","El-Fanadir","coral reefs",27.3,33.8,5.08,4.33694219589233,FALSE,FALSE,FALSE,55.5,1,NA
+"Egypt","El-Fanadir","coral reefs",27.3,33.8,5.08,4.33694219589233,FALSE,FALSE,FALSE,68.7,1,NA
+"Mozambique","Maputo Bay","seagrasses",-26,32.9,NA,4.44432592391968,FALSE,FALSE,FALSE,75,1,51.2
+"USA, Florida","Florida","saltmarshes",25.6,-80.2,2.91,3.79995608329773,FALSE,FALSE,FALSE,50,1,4500
+"Indonesia","East Java","coral reefs",-8,114.4,6.66,0,FALSE,FALSE,FALSE,65.3,1,1
+"Indonesia","Pramuka Island","coral reefs",-5.7,106.6,6.67,5.56368112564087,FALSE,FALSE,FALSE,100,0.5,0.6
+"USA, California","Mugu lagoon","saltmarshes",34.1,-119.1,2.21,5.44697952270508,FALSE,FALSE,FALSE,91,2,56.25
+"USA, California","Mugu lagoon","saltmarshes",34.1,-119.1,2.21,5.44697952270508,FALSE,FALSE,FALSE,88,2,56.25
+"USA, California","Mugu lagoon","saltmarshes",34.1,-119.1,2.21,5.44697952270508,FALSE,FALSE,FALSE,98,2,56.25
+"USA, California","Mugu lagoon","saltmarshes",34.1,-119.1,2.21,5.44697952270508,FALSE,FALSE,FALSE,92,2,56.25
+"Philippines","Olango island","mangroves",10.6,123.1,NA,0,FALSE,FALSE,FALSE,100,60,4.4e+07
+"Philippines","Banacon island","mangroves",10.3,124,NA,0,FALSE,FALSE,FALSE,100,60,10025000
+"Malaysia","Carey Island","mangroves",2.8,101.3,NA,5.75965261459351,FALSE,FALSE,FALSE,0,NA,NA
+"Malaysia","Carey Island","mangroves",2.8,101.3,NA,5.75965261459351,FALSE,FALSE,FALSE,60,1,NA
+"Italy","Livorno","seagrasses",43.5,10.3,0,6.77180433273315,TRUE,FALSE,FALSE,85,1,NA
+"Italy","Livorno","seagrasses",43.5,10.3,0,6.77180433273315,TRUE,FALSE,FALSE,66,1,NA
+"Italy","Livorno","seagrasses",43.5,10.3,0,6.77180433273315,TRUE,FALSE,FALSE,70,1,NA
+"Italy","Livorno","seagrasses",43.5,10.3,0,6.77180433273315,TRUE,FALSE,FALSE,80,1,NA
+"Italy","Livorno","seagrasses",43.5,10.3,0,6.77180433273315,TRUE,FALSE,FALSE,96,1,NA
+"Italy","Livorno","seagrasses",43.5,10.3,0,6.77180433273315,TRUE,FALSE,FALSE,50,1,NA
+"Australia S","Oyster harbour","seagrasses",-35,117.9,6.32,0,FALSE,FALSE,FALSE,96,4.5,800
+"Australia S","Oyster harbour","seagrasses",-35,117.9,6.32,0,FALSE,FALSE,FALSE,98,4.5,800
+"Australia S","Princess Royal harbour","seagrasses",-35.1,117.9,3.53,0,FALSE,FALSE,FALSE,75,4.5,300
+"Australia S","Princess Royal harbour","seagrasses",-35.1,117.9,3.53,0,FALSE,FALSE,FALSE,89,4.5,300
+"Indonesia","North Sumatra","mangroves",4.1,98.5,4.68,4.74911594390869,FALSE,FALSE,FALSE,88,1,NA
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,65,1,NA
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,95,1,NA
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,0,NA,NA
+"Micronesia","Pohnpei","coral reefs",6.9,158.2,0,0,TRUE,FALSE,FALSE,0,NA,NA
+"New Caledonia","Prony Bay","coral reefs",-22.4,166.8,5.77,0,FALSE,FALSE,FALSE,90,1,2000
+"New Caledonia","Prony Bay","coral reefs",-22.4,166.8,5.77,0,FALSE,FALSE,FALSE,50,1,2000
+"Reunion","Saint Leu, La Réunion Island","coral reefs",-21.2,55.3,NA,0,FALSE,FALSE,FALSE,50,1,NA
+"Reunion","Saint Leu, La Réunion Island","coral reefs",-21.2,55.3,NA,0,FALSE,FALSE,FALSE,70,1,NA
+"Fiji","Moturiki Island","coral reefs",-17.8,178.8,5.35,5.23818445205688,FALSE,FALSE,FALSE,5,NA,2000
+"French Polynesia","Matira Point, Bora Bora","coral reefs",-16.5,-151.7,7.33,0,FALSE,FALSE,FALSE,95,1,7200
+"Mayotte Island","Mayotte Island","coral reefs",-12.7,45.2,3.85,4.1074104309082,FALSE,FALSE,FALSE,80,1,NA
+"Puerto Rico","Punta Soldado (PSOL) reef, Culebra Island","coral reefs",18.3,-65.3,4.63,0,FALSE,FALSE,FALSE,61.2,1,170
+"Puerto Rico","Tamarindo (TAM) reef, Culebra Island","coral reefs",18.3,-65.3,4.63,0,FALSE,FALSE,FALSE,65.9,1,170
+"Singapore","Pulau Semakau","coral reefs",1.2,103.8,10.24,7.44890594482422,FALSE,FALSE,FALSE,65,0.8,NA
+"Singapore","Pulau Semakau","coral reefs",1.2,103.8,10.24,7.44890594482422,FALSE,FALSE,FALSE,100,0.8,NA
+"Japan","Akajima Island, Okinawa","coral reefs",26.2,127.3,0,7.26945972442627,TRUE,FALSE,FALSE,89,3,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,63,1,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,77.8,10,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,63.8,10,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,0,NA,NA
+"USA Tropical Atlantic","Florida, Tampa bay","seagrasses",27.6,-82.7,5.29,5.23851919174194,FALSE,FALSE,FALSE,60.8,3,10000
+"USA Tropical Atlantic","Florida, Tampa bay","seagrasses",27.6,-82.7,5.29,5.23851919174194,FALSE,FALSE,FALSE,74.4,3,10000
+"USA, New York","Staten island, New York city","saltmarshes",40.5,-74.1,4.77,4.8315052986145,FALSE,FALSE,FALSE,99,1,2.43
+"USA, New York","Staten island, New York city","saltmarshes",40.5,-74.1,4.77,4.8315052986145,FALSE,FALSE,FALSE,60,1,2.43
+"USA, New York","Staten island, New York city","saltmarshes",40.5,-74.1,4.77,4.8315052986145,FALSE,FALSE,FALSE,50,1,2.43
+"Italy","Falconara - Ancona","algal forests",43.6,13.4,NA,0,FALSE,FALSE,FALSE,100,0.5,1
+"Italy","Portonovo - Ancona","algal forests",43.6,13.6,NA,4.9162106513977,FALSE,FALSE,FALSE,50,1,15
+"USA N Atlantic","N carolina, Harker island","seagrasses",34.6,-76.5,0,3.26144361495972,TRUE,FALSE,FALSE,5,NA,16
+"USA N Atlantic","N carolina, Harker island","seagrasses",34.6,-76.5,0,3.26144361495972,TRUE,FALSE,FALSE,80,1.5,16
+"USA, California","California, Sur Ridge","cold water corals",36,-122,2.63,2.15450024604797,FALSE,FALSE,FALSE,52,1,NA
+"USA, California","California","cold water corals",33.6,-117.8,2.63,0,FALSE,FALSE,FALSE,15,NA,NA
+"USA, California","California","cold water corals",33.6,-117.8,2.63,0,FALSE,FALSE,FALSE,80,1,NA
+"Palau","East side","coral reefs",7.5,134.6,0,0,TRUE,FALSE,FALSE,14,NA,NA
+"Palau","East side","coral reefs",7.5,134.6,0,0,TRUE,FALSE,FALSE,24,1,NA
+"Palau","East side","coral reefs",7.5,134.6,0,0,TRUE,FALSE,FALSE,73,1,NA
+"Palau","East side","coral reefs",7.5,134.6,0,0,TRUE,FALSE,FALSE,80,1,NA
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,38,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,36,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,42,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,5,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,39,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,10,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,60,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,75,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,96,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,60,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,82,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,2,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,15,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,100,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,68,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,100,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,20,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,68,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,59,1,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"USA N Atlantic","New Jersey","seagrasses",40,-74.1,0,4.07185363769531,TRUE,FALSE,FALSE,0,NA,550
+"Singapore","St John","coral reefs",1.2,103.9,11.86,7.23266887664795,FALSE,FALSE,FALSE,34,NA,11.25
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,0,NA,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,93,1,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,94,1,NA
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,68,1,NA
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,99,1,NA
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,83,1,NA
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,91,1,NA
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,87,1,NA
+"Wadden Sea, Balgzand area, the Netherlands","na","seagrasses",52.4,4.5,NA,4.72029066085815,FALSE,FALSE,FALSE,20,NA,NA
+"Wadden Sea, Balgzand area, the Netherlands","na","seagrasses",52.4,4.5,NA,4.72029066085815,FALSE,FALSE,FALSE,75,0.33,NA
+"Weddel Sea, The Netherlands","Balgzand area","seagrasses",52.9,4.8,NA,0,FALSE,FALSE,FALSE,20,NA,NA
+"Weddel Sea, The Netherlands","Balgzand area","seagrasses",52.9,4.8,NA,0,FALSE,FALSE,FALSE,75,0.33,NA
+"USA N Atlantic","N Carolina, Carteret county","seagrasses",34.8,-76.3,1.55,1.54372119903564,FALSE,FALSE,FALSE,100,1.5,504
+"France","Frontignan","seagrasses",43.4,3.8,6.545881748,4.1626467704773,FALSE,FALSE,FALSE,0,NA,400
+"France","Marseille","seagrasses",43.3,5.3,5.949061394,7.57586288452148,FALSE,FALSE,FALSE,0,NA,NA
+"France","Le Brusc lagoon","seagrasses",43.1,5.8,0,4.89902782440186,TRUE,FALSE,FALSE,10,NA,5
+"France","Le Brusc lagoon","seagrasses",43.1,5.8,0,4.89902782440186,TRUE,FALSE,FALSE,10,NA,5
+"France","Cannes","seagrasses",43.5,7,6.739880085,4.84173440933228,FALSE,FALSE,FALSE,700,10,10000
+"France","La Grande Motte","seagrasses",43.5,4.1,3.377196312,3.41237998008728,FALSE,FALSE,FALSE,0,NA,400
+"Italy","Piombino bay","seagrasses",42.9,10.5,5.39,4.9186520576477,FALSE,FALSE,FALSE,92,4,1600
+"Monaco","Larvotto  and Fontvieille","seagrasses",43.7,7.4,9.11,5.21620082855225,FALSE,FALSE,FALSE,100,0.8,384
+"Monaco","Fontvieille","seagrasses",43.7,7.4,4.92,5.21620082855225,FALSE,FALSE,FALSE,100,0.8,116
+"France","Toulon","seagrasses",43.1,5.9,7.62,0,FALSE,FALSE,FALSE,30,NA,6
+"France","Toulon","seagrasses",43.1,5.9,7.62,0,FALSE,FALSE,FALSE,40,NA,6
+"USA, Florida","Biscayne National Park, Homestead, Florida, U.S.A.","coral reefs",25.4,-80.3,NA,4.04508209228516,FALSE,FALSE,FALSE,50,5,NA
+"Gulf of Mexico","Viosca Knoll","cold water corals",29.2,-88,NA,3.79891037940979,FALSE,FALSE,FALSE,91.2,1,0.4
+"Puerto Rico","Mona Island_2","coral reefs",18.1,-67.9,5.47,0,FALSE,FALSE,FALSE,57,1,55000
+"USA, California","More Mesa Reef","seagrasses",34.4,-119.8,NA,2.62244963645935,FALSE,FALSE,FALSE,2,NA,1
+"USA, California","Mohawk Reef","seagrasses",34.4,-119.7,NA,0,FALSE,FALSE,FALSE,66,1,NA
+"Australia E","Sydney","saltmarshes",-33.9,151.3,5.23,6.03148460388184,FALSE,FALSE,FALSE,0,NA,NA
+"Australia E","Sydney","saltmarshes",-33.9,151.3,5.23,6.03148460388184,FALSE,FALSE,FALSE,0,NA,NA
+"Australia E","Sydney","saltmarshes",-33.9,151.3,5.23,6.03148460388184,FALSE,FALSE,FALSE,0,NA,NA
+"Australia E","Sydney","saltmarshes",-33.9,151.3,5.23,6.03148460388184,FALSE,FALSE,FALSE,50,3,NA
+"Australia E","Sydney","saltmarshes",-33.9,151.3,5.23,6.03148460388184,FALSE,FALSE,FALSE,50,3,NA
+"Australia E","Sydney","saltmarshes",-33.9,151.3,5.23,6.03148460388184,FALSE,FALSE,FALSE,50,3,NA
+"Australia E","Haslams Creek","mangroves",-33.9,151.2,NA,0,FALSE,FALSE,FALSE,50,2,550000
+"Philippines","Anda Island","coral reefs",16.3,120,0,0,TRUE,FALSE,FALSE,72,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,84,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,95,1,NA
+"Niger","Okoroma, Bayelsa","mangroves",4.3,6.2,NA,0,FALSE,FALSE,FALSE,100,1,NA
+"Panama","Hospital Point and Crawl Key, Bocas del Toro","coral reefs",9.3,-82.2,NA,0,FALSE,FALSE,FALSE,92,0.25,NA
+"Dominican Republic","Southeast Reefs Marine Sanctuary","coral reefs",18.4,-68.8,NA,0,FALSE,FALSE,FALSE,83,1,200
+"Dominican Republic","Southeast Reefs Marine Sanctuary","coral reefs",18.3,-68.8,NA,5.23760318756104,FALSE,FALSE,FALSE,61,1,200
+"Dominican Republic","Southeast Reefs Marine Sanctuary","coral reefs",18.3,-68.8,NA,5.23760318756104,FALSE,FALSE,FALSE,58,1,200
+"Dominican Republic","Bayahibe","coral reefs",18.3,-68.8,3.88,5.23760318756104,FALSE,FALSE,FALSE,71.6,1,60000
+"Dominican Republic","Bayahibe","coral reefs",18.3,-68.8,3.88,5.23760318756104,FALSE,FALSE,FALSE,57.3,1,60000
+"Dominican Republic","Bayahibe","coral reefs",18.3,-68.8,3.88,5.23760318756104,FALSE,FALSE,FALSE,83.3,1,60000
+"Dominican Republic","Bayahibe","coral reefs",18.3,-68.8,3.88,5.23760318756104,FALSE,FALSE,FALSE,100,1,60000
+"Australia E","Long bay, Sidney","algal forests",-33.8,151.3,8.94,5.54975318908691,FALSE,FALSE,FALSE,70,NA,NA
+"Australia E","Long bay, Sidney","algal forests",-33.8,151.3,8.94,5.54975318908691,FALSE,FALSE,FALSE,40,NA,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,50,1,NA
+"Dominican Republic","Southeastern Reefs Marine Sanctuary","coral reefs",18.4,68.8,NA,4.51516437530518,FALSE,FALSE,FALSE,87,1,180
+"USA, Washington","na","algal forests",48.6,-122.6,NA,4.44704341888428,FALSE,FALSE,FALSE,52.5,1,550
+"Italy","Giglio island","animal forests",42.4,10.9,3.66,3.42167520523071,FALSE,FALSE,FALSE,82,NA,NA
+"Spain","Majorca","seagrasses",39.5,2.5,NA,0,FALSE,FALSE,FALSE,12.5,NA,NA
+"Spain","Punta del Sebo","saltmarshes",37.2,-7,4.41,0,FALSE,FALSE,FALSE,75,1,80
+"Spain","Punta del Sebo","saltmarshes",37.2,-7,4.41,0,FALSE,FALSE,FALSE,90,1,80
+"Spain","Punta del Sebo","saltmarshes",37.2,-7,4.41,0,FALSE,FALSE,FALSE,99,1,80
+"Spain","Odiel Marshes","saltmarshes",37.1,-7,5.09,5.64085865020752,FALSE,FALSE,FALSE,95,NA,9693
+"Spain","Odiel Marshes","saltmarshes",37.1,-7,5.09,5.64085865020752,FALSE,FALSE,FALSE,100,NA,9693
+"Curacao","Curacao","coral reefs",12.2,-69,0,0,TRUE,FALSE,FALSE,65.8,1,1500
+"Curacao","Curacao","coral reefs",12.2,-69,0,0,TRUE,FALSE,FALSE,72,1,NA
+"Australia E","Great Barrier Reef","coral reefs",-19.3,147.1,0,2.76516389846802,TRUE,FALSE,FALSE,0,NA,NA
+"Australia E","Great Barrier Reef","coral reefs",-19.3,147.1,0,2.76516389846802,TRUE,FALSE,FALSE,80,1,NA
+"China","Yangtze Estuary","saltmarshes",27,120.5,3.56,3.56024360656738,FALSE,FALSE,FALSE,100,2,NA
+"Italy","Tremiti islands","seagrasses",42.1,15.5,NA,3.23098015785217,FALSE,FALSE,FALSE,66,0.17,100
+"Maldives","Galu Falhu, Malée","coral reefs",4.2,73.5,5.86,7.23563814163208,FALSE,FALSE,FALSE,62,1,NA
+"Maldives","Galu Falhu, Malée","coral reefs",4.2,73.5,5.86,7.23563814163208,FALSE,FALSE,FALSE,76,1,NA
+"Maldives","Galu Falhu","coral reefs",3.2,73.2,4.17,4.14618110656738,FALSE,FALSE,FALSE,51,2,NA
+"Italy","Cinque Terre MPA","algal forests",44.1,9.7,NA,5.04047775268555,FALSE,FALSE,FALSE,40,NA,NA
+"Italy","Cinque Terre MPA","algal forests",44.1,9.7,NA,5.04047775268555,FALSE,FALSE,FALSE,60,0.8,NA
+"Australia E","Great BarrierReef, Cairns","coral reefs",-16.9,146,5.36,3.33106875419617,FALSE,FALSE,FALSE,100,1,16
+"USA, Florida","Biscayne National Park, Florida","coral reefs",25.5,-80.2,2.77,2.83268165588379,FALSE,FALSE,FALSE,1,NA,NA
+"Wadden Sea, The Netherlands","Lake Grevelingen","seagrasses",51.8,4,NA,0,FALSE,FALSE,FALSE,38,NA,20
+"Wadden Sea, The Netherlands","Lake Grevelingen","seagrasses",51.8,4,NA,0,FALSE,FALSE,FALSE,78,1,20
+"Italy","Venice Pellestrina","seagrasses",45.3,12.3,NA,8.91033363342285,FALSE,FALSE,FALSE,25,NA,380
+"Italy","Panzano Bay","seagrasses",45.7,13.6,NA,5.94558620452881,FALSE,FALSE,FALSE,87.5,1,400
+"Italy","Regional Natural Park of Coastal Dunes","seagrasses",40.8,17.5,NA,0,FALSE,FALSE,FALSE,100,0.25,NA
+"Croatia","Kornati islands","seagrasses",43.8,15.2,NA,2.14615797996521,FALSE,FALSE,FALSE,62.5,1,200
+"Italy","Gabicce","seagrasses",44,12.8,0,2.98888111114502,TRUE,FALSE,FALSE,30,NA,3
+"USA N Atlantic","New Hampshire, Great Bay","seagrasses",43,-70.7,6.44,6.3256049156189,FALSE,FALSE,FALSE,75,2,25300
+"USA N Atlantic","New Hampshire, Great Bay","seagrasses",43,-70.7,6.44,6.3256049156189,FALSE,FALSE,FALSE,95,2,25300
+"USA N Atlantic","New Hampshire, Great Bay","seagrasses",43,-70.7,6.44,6.3256049156189,FALSE,FALSE,FALSE,80,2,25300
+"USA N Atlantic","New Hampshire, Great Bay","seagrasses",43,-70.7,6.44,6.3256049156189,FALSE,FALSE,FALSE,98,2,25300
+"USA N Atlantic","New Hampshire, Great Bay","seagrasses",43,-70.7,6.44,6.3256049156189,FALSE,FALSE,FALSE,98.5,2,25300
+"USA N Atlantic","New Hampshire, Great Bay","seagrasses",43,-70.7,6.44,6.3256049156189,FALSE,FALSE,FALSE,99,2,25300
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,68,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,89,1,NA
+"Maldives","Athuruga Resort Island","coral reefs",3.9,72.8,NA,3.73259902000427,FALSE,FALSE,FALSE,85,1,30
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,0,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,100,1,NA
+"Philippines","Lingayen Gulf","coral reefs",16.3,120,8.02,0,FALSE,FALSE,FALSE,50,3,NA
+"USA, Georgia","Sapelo Island, Georgia","saltmarshes",31.4,-81.3,NA,4.78664016723633,FALSE,FALSE,FALSE,50,1,1.8
+"USA, Washington","Washington, Fidalgo Bay","oyster beds",48.5,-122.6,NA,0,FALSE,FALSE,FALSE,97.1,3,55
+"USA, Washington","Washington, Fidalgo Bay","oyster beds",48.5,-122.6,NA,0,FALSE,FALSE,FALSE,73.9,3,55
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,29,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,29,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,18,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,73,0.8,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,76,0.8,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,80,0.8,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,82,0.8,NA
+"Philippines","Bolinao, Carót Marine Sanctuary","coral reefs",16.4,120,8.02,5.88839435577393,FALSE,FALSE,FALSE,75,1,12
+"Philippines","Pangasian province and Quezon province","coral reefs",15.9,120.3,0,0,TRUE,FALSE,FALSE,94,1.5,48
+"Philippines","Pangasian province and Quezon province","coral reefs",15.9,120.3,0,0,TRUE,FALSE,FALSE,8,NA,48
+"Philippines","Pangasian province and Quezon province","coral reefs",15.9,120.3,0,0,TRUE,FALSE,FALSE,62,1.5,48
+"Philippines","Pangasian province and Quezon province","coral reefs",15.9,120.3,0,0,TRUE,FALSE,FALSE,95,1.5,48
+"Philippines","Pangasian province and Quezon province","coral reefs",15.9,120.3,0,0,TRUE,FALSE,FALSE,39,NA,48
+"Philippines","Pangasian province and Quezon province","coral reefs",15.9,120.3,0,0,TRUE,FALSE,FALSE,16,NA,48
+"Singapore","Lazarus","coral reefs",1.2,103.9,11.93,7.23266887664795,FALSE,FALSE,FALSE,54,0.8,NA
+"Singapore","Lazarus","coral reefs",1.2,103.9,11.93,7.23266887664795,FALSE,FALSE,FALSE,94,0.8,NA
+"USA, Hawaii","Anuenue Fisheries, Honolulu","coral reefs",21.3,-157.9,0,4.22930574417114,TRUE,FALSE,FALSE,50,1,NA
+"USA, Hawaii","Anuenue Fisheries, Honolulu","coral reefs",21.3,-157.9,0,4.22930574417114,TRUE,FALSE,FALSE,70,1,NA
+"United Kingdom","Red Wharf Bay","saltmarshes",53.3,-4.2,NA,0,FALSE,FALSE,FALSE,75,1,30
+"United Kingdom","Seaton Sluice and Browns Bay","algal forests",55,-1.4,NA,0,FALSE,FALSE,FALSE,2,NA,NA
+"Turkey","Prince Islands, Marmara Sea","animal forests",40.9,29.1,NA,5.09850883483887,FALSE,FALSE,FALSE,40,NA,NA
+"India","Gulf of Mannar","seagrasses",8.7,79.7,NA,3.57730269432068,FALSE,FALSE,FALSE,88,2,800
+"Singapore","Pulau Semakau","mangroves",1.2,103.8,10.24,7.44890594482422,FALSE,FALSE,FALSE,6,NA,136000
+"Colombia","Ciénaga Grande de Santa Marta","mangroves",11,-74.4,5.05,5.78724765777588,FALSE,FALSE,FALSE,50,1,55
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,0,NA,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,83,1,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,25,NA,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,83,1,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,25,NA,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,5,NA,NA
+"United Arab Emirates","Mubarraz Island","mangroves",24.6,53.2,NA,1.96282517910004,FALSE,FALSE,FALSE,31,NA,1200
+"Sweden","Gullmarsfjorden","seagrasses",58.3,11.5,0,0,TRUE,FALSE,FALSE,51,1,24
+"Sweden","Gullmarsfjorden","seagrasses",58.3,11.5,0,0,TRUE,FALSE,FALSE,150,1,24
+"Sweden","Gullmarsfjorden","seagrasses",58.3,11.5,0,0,TRUE,FALSE,FALSE,528,1,24
+"Sweden","Gullmarsfjorden","seagrasses",58.3,11.5,0,0,TRUE,FALSE,FALSE,550,1,24
+"Costa Rica","Bahía  Culebra","coral reefs",10.6,-85.7,NA,2.30966925621033,FALSE,FALSE,FALSE,60,1,100
+"Indonesia","Pulau Weh","coral reefs",5.9,95.3,6.43,7.83861303329468,FALSE,FALSE,FALSE,0,NA,325
+"Italy, Slovenia","Miramare AMP, Izola","algal forests",45.7,13.7,NA,7.73718595504761,FALSE,FALSE,FALSE,25,NA,NA
+"Italy, Slovenia","Miramare AMP, Izola","algal forests",45.7,13.7,NA,7.73718595504761,FALSE,FALSE,FALSE,80,1,NA
+"Italy","Punta Faro","animal forests",44.3,9.2,NA,7.16056442260742,FALSE,FALSE,FALSE,98,1,4
+"Mexico","Yucatan","mangroves",21,-88.1,0,0,TRUE,FALSE,FALSE,14,NA,550
+"Australia E","Port Stephens","seagrasses",-32.9,151.9,4.33,5.19058895111084,FALSE,FALSE,FALSE,70,1,NA
+"Indonesia","Bunaken Island","coral reefs",1.6,124.7,0,4.4403395652771,TRUE,FALSE,FALSE,80,1,100
+"Indonesia","Gangga Island","coral reefs",1.8,125.1,5.1,0,FALSE,FALSE,FALSE,5,NA,100
+"Indonesia","Gangga Island","coral reefs",1.8,125.1,5.1,0,FALSE,FALSE,FALSE,33,NA,100
+"Indonesia","Manado Bay","coral reefs",1.5,124.8,0,4.50788307189941,TRUE,FALSE,FALSE,10,NA,100
+"Indonesia","Manado Bay","coral reefs",1.5,124.8,0,4.50788307189941,TRUE,FALSE,FALSE,20,NA,100
+"USA, Maryland","Chesapeake Bay","seagrasses",37.6,-76.4,NA,3.1856803894043,FALSE,FALSE,FALSE,53,1,2400
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,25,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,38,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,49,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,39,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,47,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,28,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,62,1,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,30,NA,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,75,1,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,50,1,10
+"USA, North Carolina","Middle Marsh","oyster beds",34.7,-77.1,NA,0,FALSE,FALSE,FALSE,60,1,10
+"USA, Florida","Tampa Bay","seagrasses",27.7,-82.6,6.01,5.44080972671509,FALSE,FALSE,FALSE,60,2,2593
+"British Virgin Islands","Guana Island","coral reefs",18.5,-64.6,4.11,3.28703546524048,FALSE,FALSE,FALSE,30,NA,NA
+"British Virgin Islands","Guana Island","coral reefs",18.5,-64.6,4.11,3.28703546524048,FALSE,FALSE,FALSE,85,2,NA
+"British Virgin Islands","Guana Island","coral reefs",18.5,-64.6,4.11,3.28703546524048,FALSE,FALSE,FALSE,67,7,NA
+"British virgin islands","Guana Island","coral reefs",18.5,-64.6,NA,3.28703546524048,FALSE,FALSE,FALSE,40,NA,NA
+"British virgin islands","White bay","coral reefs",18.5,-64.6,NA,3.28703546524048,FALSE,FALSE,FALSE,50,1,NA
+"Indonesia","Komodo National Park","coral reefs",-8.4,119.5,3.54,5.08949661254883,FALSE,FALSE,FALSE,8,NA,6000
+"Indonesia","Komodo National Park","coral reefs",-8.4,119.5,3.54,5.08949661254883,FALSE,FALSE,FALSE,43,NA,6000
+"Indonesia","Bunaken","coral reefs",1.6,124.8,0,6.26170349121094,TRUE,FALSE,FALSE,40,NA,NA
+"Indonesia","Bunaken","coral reefs",1.6,124.8,0,6.26170349121094,TRUE,FALSE,FALSE,65,1,NA
+"Norway","Flødevigen Research Station","algal forests",58.4,8.8,NA,4.06308126449585,FALSE,FALSE,FALSE,53,1,NA
+"Seychelles","Praslin
+Island","coral reefs",-4.7,55.7,NA,3.878497838974,FALSE,FALSE,FALSE,50,1,NA
+"Denmark Estonia Finland","Several sites","seagrasses",56.8,9,NA,0,FALSE,FALSE,FALSE,48,NA,NA
+"Malaysia","Tioman Island","coral reefs",2.8,104.2,4.68,0,FALSE,FALSE,FALSE,67,0.8,3.6
+"USA, Virgin Islands","Several bays","coral reefs",18.4,-64.8,NA,4.56229400634766,FALSE,FALSE,FALSE,25,NA,NA
+"USA, Virgin Islands","St. John, Whistling Cay, USA Virgin Islands","coral reefs",18.4,-64.8,0,4.56229400634766,TRUE,FALSE,FALSE,25,NA,NA
+"USA, Virgin Islands","St. John, USA Virgin Islands","coral reefs",18.4,-64.8,0,4.56229400634766,TRUE,FALSE,FALSE,0,NA,NA
+"USA, Virgin Islands","St. John, USA Virgin Islands","coral reefs",18.4,-64.8,0,4.56229400634766,TRUE,FALSE,FALSE,3,NA,NA
+"USA, Virgin Islands","St. John, USA Virgin Islands","coral reefs",18.4,-64.8,0,4.56229400634766,TRUE,FALSE,FALSE,13,NA,NA
+"USA, Virgin Islands","St. John, USA Virgin Islands","coral reefs",18.4,-64.8,0,4.56229400634766,TRUE,FALSE,FALSE,7,NA,NA
+"American Samoa","Nu’uuli, Tutuila Island","mangroves",-14.3,-170.7,NA,0,FALSE,FALSE,FALSE,38,NA,550
+"American Samoa","Nu’uuli, Tutuila Island","mangroves",-14.3,-170.7,NA,0,FALSE,FALSE,FALSE,45.3,NA,550
+"American Samoa","Nu’uuli, Tutuila Island","mangroves",-14.3,-170.7,NA,0,FALSE,FALSE,FALSE,21.4,NA,550
+"American Samoa","Nu’uuli, Tutuila Island","mangroves",-14.3,-170.7,NA,0,FALSE,FALSE,FALSE,34.6,NA,550
+"American Samoa","Nu’uuli, Tutuila Island","mangroves",-14.3,-170.7,NA,0,FALSE,FALSE,FALSE,52.9,1,550
+"American Samoa","Nu’uuli, Tutuila Island","mangroves",-14.3,-170.7,NA,0,FALSE,FALSE,FALSE,36.8,NA,550
+"USA Virgin Islands","US Virgin islands","coral reefs",24.9,-80.5,NA,4.59246253967285,FALSE,FALSE,FALSE,87,1,NA
+"USA Virgin Islands","US Virgin islands","coral reefs",24.9,-80.5,NA,4.59246253967285,FALSE,FALSE,FALSE,100,1,NA
+"Greater Caribbean","Broward County, Florida","coral reefs",26.2,-80.1,NA,0,FALSE,FALSE,FALSE,77,1,NA
+"USA, Maryland","Chesapeake Bay","seagrasses",38.3,-76.5,0,0,TRUE,FALSE,FALSE,4,NA,55000
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,80,2,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,98,2,NA
+"USA Florida","Fort Lauderdale","coral reefs",26.1,-80,6.64,5.48735618591309,FALSE,FALSE,FALSE,90,5,31350
+"Australia S","Port Phillip Bay, Victoria","algal forests",-38.2,144.9,NA,3.56148886680603,FALSE,FALSE,FALSE,69,0.8,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,8.3,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,11.7,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,46.7,NA,NA
+"Singapore","St John’s Island","oyster beds",1.2,103.8,11.86,7.44890594482422,FALSE,FALSE,FALSE,81,0.8,NA
+"Costa Rica","Cano Island Biological Reserve","coral reefs",8.7,-83.9,4.69,4.68837642669678,FALSE,FALSE,FALSE,79,3,20
+"Costa Rica","Cano Island Biological Reserve","coral reefs",8.7,-83.9,4.69,4.68837642669678,FALSE,FALSE,FALSE,83,3,20
+"USA, Maryland","Chesapeake Bay","seagrasses",38.3,-76.5,0,0,TRUE,FALSE,FALSE,41,NA,NA
+"USA, Maryland","Chesapeake Bay","seagrasses",38.3,-76.5,0,0,TRUE,FALSE,FALSE,56,1,NA
+"USA, Maryland","Chesapeake Bay","seagrasses",38.3,-76.5,0,0,TRUE,FALSE,FALSE,5,NA,NA
+"USA, Maryland","Chesapeake Bay","seagrasses",38.3,-76.5,0,0,TRUE,FALSE,FALSE,15,NA,NA
+"Malaysia","Sungai Haji Dorani","mangroves",3.6,101,4.77,4.63466358184814,FALSE,FALSE,FALSE,30,NA,60
+"USA Florida","Florida Keys","coral reefs",24.8,-80.7,3.36,3.87664008140564,FALSE,FALSE,FALSE,83,1,NA
+"USA, Maryland","Chesapeake Bay","seagrasses",36.9,-76,NA,0,FALSE,FALSE,FALSE,82.5,1,7700
+"Indonesia","Bama, Baluran National Park, East Java","coral reefs",-7.8,114.5,6.66,5.64130306243896,FALSE,FALSE,FALSE,80.5,0.33,NA
+"Mexico","Isla Asuncion","algal forests",27.1,-114.3,1.84,1.84290170669556,FALSE,FALSE,FALSE,7,NA,400
+"Mexico","Isla Asuncion","algal forests",27.1,-114.3,1.84,1.84290170669556,FALSE,FALSE,FALSE,41,NA,400
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,81,1,550
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,86,1,550
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,88,1,550
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,70,1,550
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,84,1,550
+"Puerto Rico","Puerto Rico","coral reefs",18.3,-65.3,4.8,0,FALSE,FALSE,FALSE,92,1,550
+"Indonesia","Buer Village, Sumbawa District, West Nusa Tenggara Province","mangroves",8,117,6.43,0,FALSE,FALSE,FALSE,87.5,1,40000
+"USA, California","Santa Barbara","seagrasses",34.4,-120,NA,4.26452255249023,FALSE,FALSE,FALSE,30,NA,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,52.2,1,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,77.8,1,NA
+"China","Shandong Peninsula, Mashanli","seagrasses",37.3,122.6,NA,3.56574702262878,FALSE,FALSE,FALSE,86.5,1,6.1
+"China","Chongming Island","saltmarshes",31.6,121.8,NA,6.33594179153442,FALSE,FALSE,FALSE,12.5,NA,1200
+"Australia S","Western Port Bay, Melbourne","mangroves",-38.4,145.5,NA,3.90477395057678,FALSE,FALSE,FALSE,38.5,NA,288
+"Sweden","Gullmars Fjord","seagrasses",58.3,11.3,0,9.04286670684814,TRUE,FALSE,FALSE,0,NA,57.6
+"Indonesia","Ambon Bay","seagrasses",-3.7,128.2,4.97,0,FALSE,FALSE,FALSE,50,1,1000
+"Australia S","Saint Vincent Gulf","seagrasses",-35.2,138.2,3.43,3.34765815734863,FALSE,FALSE,FALSE,40,NA,NA
+"Australia S","Saint Vincent Gulf","seagrasses",-35.2,138.2,3.43,3.34765815734863,FALSE,FALSE,FALSE,80,3,NA
+"Australia S","Saint Vincent Gulf","seagrasses",-35.2,138.2,3.43,3.34765815734863,FALSE,FALSE,FALSE,0,NA,NA
+"Australia S","Saint Vincent Gulf","seagrasses",-35.2,138.2,3.43,3.34765815734863,FALSE,FALSE,FALSE,60,3,NA
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,50,1,450
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,6,NA,450
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,33,NA,450
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,0,NA,450
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,0,NA,450
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,0,NA,450
+"France","Berre lagoon","seagrasses",43.5,5.1,0,0,TRUE,FALSE,FALSE,0,NA,450
+"USA, California","San Clemente","algal forests",33.4,-117.6,NA,4.4170446395874,FALSE,FALSE,FALSE,90,1,89600
+"USA, Texas","Lower Laguna Madre","seagrasses",26.2,-97.3,5.64,0,FALSE,FALSE,FALSE,0,NA,10
+"Malaysia","na","mangroves",3.6,101,NA,4.63466358184814,FALSE,FALSE,FALSE,30,NA,550
+"USA, Florida","Indian River Lagoon, Florida","mangroves",27.8,-80.4,0,3.507075548172,TRUE,FALSE,FALSE,0,NA,55
+"USA, Florida","Indian River Lagoon, Florida","mangroves",27.8,-80.4,0,3.507075548172,TRUE,FALSE,FALSE,87,1,55
+"USA, Florida","Indian River Lagoon, Florida","mangroves",27.8,-80.4,0,3.507075548172,TRUE,FALSE,FALSE,94,1,55
+"USA, Florida","Indian River Lagoon, Florida","mangroves",27.8,-80.4,0,3.507075548172,TRUE,FALSE,FALSE,0,NA,55
+"USA, Florida","Indian River Lagoon, Florida","mangroves",27.8,-80.4,0,3.507075548172,TRUE,FALSE,FALSE,100,1,55
+"USA, Florida","Indian River Lagoon, Florida","mangroves",27.8,-80.4,0,3.507075548172,TRUE,FALSE,FALSE,6,NA,55
+"USA, Florida","Florida keys","seagrasses",24.9,-80.7,3.36,2.84556150436401,FALSE,FALSE,FALSE,100,2,NA
+"Indonesia","East Java","coral reefs",-7.7,113.6,6.66,6.63777875900269,FALSE,FALSE,FALSE,80,0.42,0.7
+"USA, Florida","Apalachicola Bay, Florida","oyster beds",29.7,-85,NA,5.86412334442139,FALSE,FALSE,FALSE,100,2,4000
+"Kenya","Gazi Bay","mangroves",-4.4,39.5,NA,0,FALSE,FALSE,FALSE,16,NA,115
+"Australia E","Garden island","seagrasses",-32.2,115.7,6.32,3.4151451587677,FALSE,FALSE,FALSE,100,1,NA
+"Australia E","Garden island","seagrasses",-32.2,115.7,6.32,3.4151451587677,FALSE,FALSE,FALSE,0,NA,NA
+"Australia S","Perth metropolitan waters","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,0,NA,NA
+"Kenya","Gazi Bay","mangroves",-4.4,39.5,NA,0,FALSE,FALSE,FALSE,62.3,2,377
+"Thailand","Phang Nga province","mangroves",8.3,98.4,NA,0,FALSE,FALSE,FALSE,75.7,1,720
+"Japan","Cape Ashizuri, Kochi Prefecture","coral reefs",32.7,133,NA,4.64257335662842,FALSE,FALSE,FALSE,99,2,NA
+"USA, Massachusetts","Rowley","saltmarshes",42.7,-70.7,5.05,4.08441543579102,FALSE,FALSE,FALSE,46,NA,NA
+"USA, Massachusetts","Rowley","saltmarshes",42.7,-70.7,5.05,4.08441543579102,FALSE,FALSE,FALSE,81,1,NA
+"USA, Massachusetts","Rowley","saltmarshes",42.7,-70.7,5.05,4.08441543579102,FALSE,FALSE,FALSE,90,1,NA
+"Jordan","Aqaba","coral reefs",29.5,35,0,0,TRUE,FALSE,FALSE,90,5,NA
+"Jordan","Aqaba","coral reefs",29.5,35,0,0,TRUE,FALSE,FALSE,87,2,NA
+"Cayman Islands","Grand Cayman","mangroves",19.3,-81.3,0,0,TRUE,FALSE,FALSE,57.5,1,43
+"USA, Florida","Florida keys","coral reefs",25.6,-80.1,3.36,5.99180364608765,FALSE,FALSE,FALSE,100,1,NA
+"India","Pirotan Island","coral reefs",22.6,70,4.52,4.6023416519165,FALSE,FALSE,FALSE,77.57,0.33,NA
+"India","Pirotan Island","coral reefs",22.6,70,4.52,4.6023416519165,FALSE,FALSE,FALSE,77.6,1,215
+"Indonesia","Raja Ampat Regency","coral reefs",1.7,131,4.97,3.57733750343323,FALSE,FALSE,FALSE,85.5,0.25,NA
+"Gulf of Mexico","na","oyster beds",29.4,-94.7,NA,5.45460987091064,FALSE,FALSE,FALSE,73,1,550
+"USA, Florida","Florida keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,60,1,900
+"USA, Florida","Plantation Key","coral reefs",25,-80.6,6.19,4.23055648803711,FALSE,FALSE,FALSE,50,1,NA
+"USA, Florida","Plantation Key","coral reefs",25,-80.6,6.19,4.23055648803711,FALSE,FALSE,FALSE,100,1,NA
+"USA, Florida","Plantation Key","coral reefs",24.9,-80.5,NA,4.59246253967285,FALSE,FALSE,FALSE,75,1,96
+"Denmark","Horsens Fjord","seagrasses",55.8,10,NA,0,FALSE,FALSE,FALSE,100,2,3978
+"Vietnam","Mun Island, Nha Trang Bay","coral reefs",12.2,109.3,2.25,0,FALSE,FALSE,FALSE,80,1,6
+"Korea","Koje Bay","seagrasses",34.9,128.5,6.63,0,FALSE,FALSE,FALSE,75,2,769.3
+"France","Bay of Calvi","seagrasses",42.6,8.8,5.8,5.96153831481934,FALSE,FALSE,FALSE,90,1,1
+"USA N Atlantic","Massachussets, Boston harbor","seagrasses",42.3,-71,6.28,0,FALSE,FALSE,FALSE,100,2,72
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,47,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,65,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,70,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,37,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,94,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,79,1,NA
+"USA, Florida","Fort Lauderdale, Florida","mangroves",26.1,-80,6.64,5.48735618591309,FALSE,FALSE,FALSE,100,NA,500
+"China","Li'an Bay, Hainan Province","seagrasses",18.4,110,NA,0,FALSE,FALSE,FALSE,100,3,13.5
+"Korea","Jindong Bay","seagrasses",35.1,128.6,6.25,7.73270225524902,FALSE,FALSE,FALSE,100,1,70
+"Korea","Jindong Bay","seagrasses",35.1,128.6,6.25,7.73270225524902,FALSE,FALSE,FALSE,75,0.8,64
+"Philippines","Pangasinan","coral reefs",6.3,120,8.02,3.61669015884399,FALSE,FALSE,FALSE,17.9,NA,NA
+"Mexico","Carrizales Bay, Colima","coral reefs",19.1,-104.4,0,5.72378969192505,TRUE,FALSE,FALSE,89,1,550000
+"Mexico","Carrizales Bay, Colima","coral reefs",19.1,-104.4,0,5.72378969192505,TRUE,FALSE,FALSE,95.5,1,550000
+"Spain","Medes Islands Marine Protected Area","animal forests",42,3.2,NA,0,FALSE,FALSE,FALSE,30,NA,NA
+"Tanzania","Mafia Island","coral reefs",-7.9,39.8,0,4.33125686645508,TRUE,FALSE,FALSE,87,1,NA
+"Tanzania","Mafia Island","coral reefs",-7.9,39.8,0,4.33125686645508,TRUE,FALSE,FALSE,97,1,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,89,1,NA
+"Israel","Gulf of Eilat","coral reefs",29.6,35,8.3,0,FALSE,FALSE,FALSE,80,1,NA
+"USA, Florida","Biscayne National Park, Florida","coral reefs",25.5,-80.2,2.77,2.83268165588379,FALSE,FALSE,FALSE,100,1,NA
+"China","Wuzhizhou Island, Sanya City, HainanProvince","coral reefs",18.3,109.8,NA,7.5831995010376,FALSE,FALSE,FALSE,50,1,39
+"China","Liaohe Estuar","saltmarshes",40.6,121.3,3.76,3.7711877822876,FALSE,FALSE,FALSE,40,NA,1333
+"China","Liaohe Estuar","saltmarshes",40.6,121.3,3.76,3.7711877822876,FALSE,FALSE,FALSE,60,1,1333
+"Cayman Islands","Little Cayman Island","coral reefs",19.7,-80,0,0,TRUE,FALSE,FALSE,10,NA,24
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,51,1,NA
+"USA, Florida","Lower Florida Keys","coral reefs",24.5,-81.5,3.36,4.10991907119751,FALSE,FALSE,FALSE,80.3,1.5,500
+"USA, Louisiana","Port Fourchon","mangroves",29.2,-90.2,NA,0,FALSE,FALSE,FALSE,0,NA,330
+"Egypt","Wadi El Gemal National Park, Marsa Alam","coral reefs",24.7,35.1,5.08,5.8275671005249,FALSE,FALSE,FALSE,68,2,15
+"Italy","Giglio Island","seagrasses",42.3,10.9,NA,2.35028290748596,FALSE,FALSE,FALSE,75,5,24
+"Italy","Giglio Island","seagrasses",42.3,10.9,NA,2.35028290748596,FALSE,FALSE,FALSE,85,2,2048
+"USA N Atlantic","Maryland","seagrasses",37.4,-75.8,2.3,3.05698394775391,FALSE,FALSE,FALSE,92,1,55
+"USA N Atlantic","Maryland","seagrasses",37.4,-75.8,2.3,3.05698394775391,FALSE,FALSE,FALSE,95,1,55
+"Italy","La Vela location,
+Portonovo","algal forests",43.6,13.6,NA,4.9162106513977,FALSE,FALSE,FALSE,50,83,1
+"Mexico","Punta de Mita","coral reefs",20.8,-105.5,NA,2.72199082374573,FALSE,FALSE,FALSE,57,2,NA
+"Mexico","Gulf of California","coral reefs",24,-110,NA,0,FALSE,FALSE,FALSE,36.5,NA,NA
+"Portugal","na","seagrasses",40.1,-8.8,NA,0,FALSE,FALSE,FALSE,74,1,0.5
+"Portugal","na","seagrasses",40.1,-8.8,NA,0,FALSE,FALSE,FALSE,37,NA,0.5
+"New Zealand","Takahiwai","seagrasses",-35.8,174.4,4.33,3.22322702407837,FALSE,FALSE,FALSE,60,2,4.5
+"New Zealand","Takahiwai","seagrasses",-35.8,174.4,4.33,3.22322702407837,FALSE,FALSE,FALSE,68,2,4.5
+"New Zealand","Takahiwai","seagrasses",-35.8,174.4,4.33,3.22322702407837,FALSE,FALSE,FALSE,60,2,4.5
+"New Zealand","Takahiwai","seagrasses",-35.8,174.4,4.33,3.22322702407837,FALSE,FALSE,FALSE,64,2,4.5
+"Tanzania","Changuu, Zanzibar and Kitutia, Mafia","coral reefs",-6.1,39.2,4.17,5.29886102676392,FALSE,FALSE,FALSE,50,1,500
+"Tanzania","Changuu, Zanzibar and Kitutia, Mafia","coral reefs",-6.1,39.2,4.17,5.29886102676392,FALSE,FALSE,FALSE,62,1,500
+"Tanzania","Changuu, Zanzibar and Kitutia, Mafia","coral reefs",-6.1,39.2,4.17,5.29886102676392,FALSE,FALSE,FALSE,66,1,500
+"USA, Alabama","Little Lagoon, Alabama","seagrasses",30.2,-87.8,NA,2.02900409698486,FALSE,FALSE,FALSE,100,2,15.12
+"Australia E","Wave Break island","seagrasses",-28,153.4,0,0,TRUE,FALSE,FALSE,0,NA,NA
+"Australia E","Wave Break island","seagrasses",-28,153.4,0,0,TRUE,FALSE,FALSE,5,NA,NA
+"USA, Florida","Key Largo","coral reefs",24.9,-80.5,NA,4.59246253967285,FALSE,FALSE,FALSE,35,NA,550
+"USA, Florida","Key Largo","coral reefs",24.9,-80.5,NA,4.59246253967285,FALSE,FALSE,FALSE,80,1,550
+"USA, Florida","Key Largo","coral reefs",24.9,-80.5,NA,4.59246253967285,FALSE,FALSE,FALSE,90,1,550
+"Spain","Medes Islands","algal forests",42,3.2,3.86,0,FALSE,FALSE,FALSE,50,0.8,1006
+"Australia E","Port Hacking","seagrasses",-34.1,151.1,6.68,0,FALSE,FALSE,FALSE,40,NA,NA
+"Australia E","Port Hacking","seagrasses",-34.1,151.1,6.68,0,FALSE,FALSE,FALSE,40,NA,NA
+"Australia E","Port Hacking","seagrasses",-34.1,151.1,6.68,0,FALSE,FALSE,FALSE,0,NA,NA
+"Australia E","Port Hacking","seagrasses",-34.1,151.1,6.68,0,FALSE,FALSE,FALSE,0,NA,NA
+"Australia E","Port Hacking","seagrasses",-34.1,151.1,6.68,0,FALSE,FALSE,FALSE,0,NA,NA
+"USA N Atlantic","na","seagrasses",41.4,9.2,NA,0,FALSE,FALSE,FALSE,92,1,10
+"USA N Atlantic","na","seagrasses",9.2,-41.3,NA,4.34806823730469,FALSE,FALSE,FALSE,97,1,10
+"Puerto Rico","Culebra Island","coral reefs",18.3,-65.3,4.63,0,FALSE,FALSE,FALSE,63,1,NA
+"France","Corsica","seagrasses",42.4,8.6,3.84,3.71840524673462,FALSE,FALSE,FALSE,50,1,NA
+"France","Cannes","seagrasses",43.5,7,6.74,4.84173440933228,FALSE,FALSE,FALSE,700,10,10000
+"France","Corsica","seagrasses",42.4,8.6,3.84,3.71840524673462,FALSE,FALSE,FALSE,31,NA,550
+"France","Corsica","seagrasses",42.4,8.6,3.84,3.71840524673462,FALSE,FALSE,FALSE,94,1,550
+"France","Corsica","seagrasses",42.4,8.6,3.84,3.71840524673462,FALSE,FALSE,FALSE,94,1,550
+"Spain","Medes Islands","animal forests",42,3.2,3.86,0,FALSE,FALSE,FALSE,99,5,NA
+"USA, Hawaii","Several sites","animal forests",21.5,-158.2,0,0,TRUE,FALSE,FALSE,45,NA,NA
+"Portugal","Azores","cold water corals",37.7,-25.7,5.41,4.69547605514526,FALSE,FALSE,FALSE,15,NA,NA
+"Portugal","Azores","cold water corals",37.7,-25.7,5.41,4.69547605514526,FALSE,FALSE,FALSE,100,3,NA
+"France","Cap de Creus","animal forests",42.5,3.1,0,0,TRUE,FALSE,FALSE,29.6,NA,2300
+"France","Cap de Creus","animal forests",42.5,3.1,0,0,TRUE,FALSE,FALSE,60,1,NA
+"France","Cap de Creus","animal forests",42.5,3.1,0,0,TRUE,FALSE,FALSE,90,1,NA
+"France","Cap de Creus","animal forests",42.5,3.1,0,0,TRUE,FALSE,FALSE,100,1,NA
+"France","Cap de Creus","animal forests",42.5,3.1,0,0,TRUE,FALSE,FALSE,87.5,1,3.5
+"Maldives","Baa and Male atol","coral reefs",5.3,73.1,NA,0,FALSE,FALSE,FALSE,21,NA,1760
+"Portugal","Arrábida Natural Park, Praia dos Coelhos","seagrasses",38.5,-9,NA,0,FALSE,FALSE,FALSE,30,NA,108
+"Indonesia","Rubiah Island, Sabang","coral reefs",5.9,95.3,NA,7.83861303329468,FALSE,FALSE,FALSE,75,0.25,NA
+"Indonesia","Central Java","coral reefs",-5.9,110.5,6.66,5.08603763580322,FALSE,FALSE,FALSE,65.5,667,NA
+"Mexico","Colima","coral reefs",19.1,-104.4,NA,5.72378969192505,FALSE,FALSE,FALSE,65.5,1,NA
+"Italy","Gulf of Castellammare, Sicily","animal forests",38.1,12.8,NA,3.33836030960083,FALSE,FALSE,FALSE,83.3,1,0.04
+"Kenya","Wasini Island","coral reefs",-4.7,39.4,NA,4.57855129241943,FALSE,FALSE,FALSE,76,1,NA
+"Netherlands Antilles","Curacao","coral reefs",12.1,-68.9,0,0,TRUE,FALSE,FALSE,20,NA,NA
+"Netherlands Antilles","Curacao","coral reefs",12.1,-68.9,0,0,TRUE,FALSE,FALSE,49,NA,NA
+"Japan","Okinotorishima","coral reefs",20.4,136.1,6.75,6.64704322814941,FALSE,FALSE,FALSE,60,2,NA
+"Singapore","Changi","coral reefs",1.3,104,0,7.34871816635132,TRUE,FALSE,FALSE,50,2,NA
+"Singapore","Changi","coral reefs",1.3,104,0,7.34871816635132,TRUE,FALSE,FALSE,0,NA,NA
+"Singapore","Changi","coral reefs",1.3,104,0,7.34871816635132,TRUE,FALSE,FALSE,90,2,NA
+"Singapore","Changi","coral reefs",1.3,104,0,7.34871816635132,TRUE,FALSE,FALSE,10,NA,NA
+"Vietnam","Co To Archipelago","coral reefs",21,107.8,2.25,4.25433301925659,FALSE,FALSE,FALSE,55.9,2,NA
+"Vietnam","Co To Archipelago","coral reefs",21,107.8,2.25,4.25433301925659,FALSE,FALSE,FALSE,88.3,2,NA
+"Vietnam","Kien Giang province","mangroves",10.2,104.8,0,0,TRUE,FALSE,FALSE,20,NA,10
+"Vietnam","Kien Giang province","mangroves",10.2,104.8,0,0,TRUE,FALSE,FALSE,100,1,10
+"Kuwait","Ahmad Sea City","coral reefs",28.7,48.4,5.77,4.15191125869751,FALSE,FALSE,FALSE,56,1,3
+"Indonesia","Dompak Island","seagrasses",0.9,104.4,NA,5.82716178894043,FALSE,FALSE,FALSE,20,NA,NA
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,60,1,1451.52
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,0,NA,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,80,1,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,100,1,NA
+"USA, Georgia","Sapelo Island, 
+McIntosh County","seagrasses",31.4,-81.3,NA,4.78664016723633,FALSE,FALSE,FALSE,100,1,NA
+"Japan","Naha","coral reefs",26.2,127.7,NA,0,FALSE,FALSE,FALSE,11,NA,NA
+"Japan","Naha","coral reefs",26.2,127.7,NA,0,FALSE,FALSE,FALSE,100,2.75,NA
+"Japan","Onna","coral reefs",26.5,127.8,NA,6.24148559570312,FALSE,FALSE,FALSE,11,NA,NA
+"Japan","Okinotori Island","coral reefs",20.4,136.1,NA,6.64704322814941,FALSE,FALSE,FALSE,9,NA,NA
+"Japan","Okinotori Island","coral reefs",20.4,136.1,NA,6.64704322814941,FALSE,FALSE,FALSE,20,NA,NA
+"Japan","HenokoOura","coral reefs",26.5,128,NA,8.09405040740967,FALSE,FALSE,FALSE,33,NA,NA
+"Japan","Awase","coral reefs",26.3,127.8,NA,0,FALSE,FALSE,FALSE,55,5,NA
+"Japan","Awase","coral reefs",26.3,127.8,NA,0,FALSE,FALSE,FALSE,100,5,NA
+"Japan","Zamami","coral reefs",26.2,127.3,NA,7.26945972442627,FALSE,FALSE,FALSE,16,NA,NA
+"Japan","Sekisei Lagoon","coral reefs",24.3,124.1,8.64,10.3653450012207,FALSE,FALSE,FALSE,3,NA,NA
+"Japan","Sekisei Lagoon","coral reefs",24.3,124.1,8.64,10.3653450012207,FALSE,FALSE,FALSE,100,4125,NA
+"Japan","Akajuma","coral reefs",26.2,127.3,0,7.26945972442627,TRUE,FALSE,FALSE,98,1,NA
+"Japan","Akajuma","coral reefs",26.2,127.3,0,7.26945972442627,TRUE,FALSE,FALSE,100,1,NA
+"Japan","Okinawa","coral reefs",26.5,128.2,5.05,5.00461721420288,FALSE,FALSE,FALSE,20,NA,NA
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,37.5,NA,2.25
+"USA, Virginia","Virginia Coast Reserve Long-Term Ecological Research site (VCR-LTER)","seagrasses",37.6,-75.7,2.23,0,FALSE,FALSE,FALSE,100,30,5e+05
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,18,NA,700
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,40,NA,700
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,80,1,700
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,100,1,700
+"Spain","Medes Islands","animal forests",42,3.2,3.86,0,FALSE,FALSE,FALSE,50,0.8,0.2
+"Australia W","Cockburn Sound","seagrasses",-32.3,115.7,3.52,0,FALSE,FALSE,FALSE,15,NA,NA
+"Australia W","Cockburn Sound","seagrasses",-32.3,115.7,3.52,0,FALSE,FALSE,FALSE,41,NA,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,57,3,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,25,NA,1600
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,61,3,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,57,3,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,100,3,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,25,NA,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,83,3,NA
+"Philippines","Sumilon MP","coral reefs",9.9,125.4,8.15,4.74082469940186,FALSE,FALSE,FALSE,40,NA,NA
+"Philippines","Sumilon MP","coral reefs",9.9,125.4,8.15,4.74082469940186,FALSE,FALSE,FALSE,17,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,30,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,17,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,14,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,57,3,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,41,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,31,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,14,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,23,NA,NA
+"Philippines","Thousand Islands","coral reefs",16.2,120,6.01,0,FALSE,FALSE,FALSE,5,NA,NA
+"Maldives","Male atoll","coral reefs",4.3,73.5,NA,5.49531030654907,FALSE,FALSE,FALSE,70,1,6
+"Korea","Several Bays","seagrasses",34.8,128.6,6.25,0,FALSE,FALSE,FALSE,50,1,10.3
+"Korea","Pusan","seagrasses",35.3,129.3,6.25,5.71331262588501,FALSE,FALSE,FALSE,100,2,NA
+"Indonesia","Karimunjawa, Central Java","coral reefs",-5.8,110.5,NA,5.52019119262695,FALSE,FALSE,FALSE,91.65,0.5,NA
+"Portugal","Portinho da Arràbida","seagrasses",38.5,-8.9,NA,5.58906698226929,FALSE,FALSE,FALSE,100,8,11
+"Portugal","Galapagos bay","seagrasses",38.5,-9,0,0,TRUE,FALSE,FALSE,80,1,NA
+"Portugal","Galapagos bay","seagrasses",38.5,-9,0,0,TRUE,FALSE,FALSE,100,1,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,5,NA,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,90,1,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,70,1,NA
+"Spain","Balearic Islands","seagrasses",40,3.1,NA,4.35328435897827,FALSE,FALSE,FALSE,55,0.33,1.08
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,70,1,NA
+"Italy","Capo Carbonara and Elba island","seagrasses",39.1,9.5,NA,7.16593503952026,FALSE,FALSE,FALSE,54.4,3,35
+"Italy","Vada Livorno","seagrasses",43.4,10.4,4.76,5.88668489456177,FALSE,FALSE,FALSE,82.1,3,NA
+"Italy","Vada Livorno","seagrasses",43.4,10.4,4.76,5.88668489456177,FALSE,FALSE,FALSE,70.7,3,NA
+"Italy","Vada Livorno","seagrasses",43.4,10.4,4.76,5.88668489456177,FALSE,FALSE,FALSE,55.7,3,NA
+"Italy","Vada Livorno","seagrasses",43.4,10.4,4.76,5.88668489456177,FALSE,FALSE,FALSE,63.3,3,NA
+"Guam","Apra Harbor","coral reefs",13.5,144.6,0,4.36696147918701,TRUE,FALSE,FALSE,3,NA,NA
+"Guam","Apra Harbor","coral reefs",13.5,144.6,0,4.36696147918701,TRUE,FALSE,FALSE,99,1,NA
+"USA, Carolina","Pamlico River estuary","oyster beds",35.3,-76.4,2.15,2.22690010070801,FALSE,FALSE,FALSE,63.6,NA,2030
+"USA, Carolina","Pamlico River estuary","oyster beds",35.3,-76.4,2.15,2.22690010070801,FALSE,FALSE,FALSE,100,NA,2030
+"USA, Carolina","Pamlico River estuary","oyster beds",35.3,-76.4,2.15,2.22690010070801,FALSE,FALSE,FALSE,0,NA,25
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,97,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,85,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,85,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,85,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,60,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,100,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,90,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,90,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,85,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,100,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,90,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,80,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,50,3,500
+"USA, Florida","Naples bay, Florida","mangroves",26.1,-81.8,3.11,0,FALSE,FALSE,FALSE,85,3,500
+"Jamaica","Discovery Bay","coral reefs",18.5,-77.4,0,5.41155576705933,TRUE,FALSE,FALSE,82,1,NA
+"Jamaica","Discovery Bay","coral reefs",18.5,-77.4,0,5.41155576705933,TRUE,FALSE,FALSE,68,1,NA
+"Jamaica","Discovery Bay","coral reefs",18.5,-77.4,0,5.41155576705933,TRUE,FALSE,FALSE,4,NA,NA
+"Jamaica","Discovery Bay","coral reefs",18.5,-77.4,0,5.41155576705933,TRUE,FALSE,FALSE,68,3,NA
+"Jamaica","Discovery Bay","coral reefs",18.5,-77.4,0,5.41155576705933,TRUE,FALSE,FALSE,0,NA,NA
+"Jamaica","Montego Bay Marine Park","coral reefs",18.5,-77.9,7.2,0,FALSE,FALSE,FALSE,28.6,NA,15.2
+"Mexico","Cuevones and Picuda Reef","coral reefs",21.1,-86.7,NA,5.44659185409546,FALSE,FALSE,FALSE,100,3,NA
+"Canada","Bay of Fundy","seagrasses",44.9,-66,NA,4.2731990814209,FALSE,FALSE,FALSE,57.9,1,180
+"Israel","Gulf of Eilat","coral reefs",29.6,35,8.3,0,FALSE,FALSE,FALSE,80,1,NA
+"Puerto Rico","La Parguera,  Turrumote reef","coral reefs",17.9,-67,5.26,5.12886762619019,FALSE,FALSE,FALSE,63.6,0.25,NA
+"Wadden Sea","Zachte Bed Oost  and Vlakte van Kerken","seagrasses",53.1,5.2,2.68,3.35549998283386,FALSE,FALSE,FALSE,0,NA,NA
+"Indonesia","Jepara","seagrasses",-6.6,110.6,NA,3.16902327537537,FALSE,FALSE,FALSE,20.75,NA,108
+"Israel","Eilat","coral reefs",29.6,35,7.76,0,FALSE,FALSE,FALSE,90,1,NA
+"Italy","Ligurian sea","seagrasses",43.8,7.8,NA,3.89401364326477,FALSE,FALSE,FALSE,55,1,300
+"Mexico","Baja California, Puerto San Carlos","seagrasses",24.7,-112.1,1.94,2.14120221138,FALSE,FALSE,FALSE,100,1,0.24
+"Mexico","Baja California, Puerto San Carlos","seagrasses",24.7,-112.1,1.94,2.14120221138,FALSE,FALSE,FALSE,50,1,0.24
+"Mexico","Baja California, Puerto San Carlos","seagrasses",24.7,-112.1,1.94,2.14120221138,FALSE,FALSE,FALSE,5,NA,0.24
+"Mexico","Baja California, Puerto San Carlos","seagrasses",24.7,-112.1,1.94,2.14120221138,FALSE,FALSE,FALSE,30,NA,10
+"Mexico","Baja California, Puerto San Carlos","seagrasses",24.7,-112.1,1.94,2.14120221138,FALSE,FALSE,FALSE,90,1,10
+"Mexico","Baja California, Puerto San Carlos","seagrasses",24.7,-112.1,1.94,2.14120221138,FALSE,FALSE,FALSE,0,NA,10
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,57,1,NA
+"Indonesia","North Sulawesi","coral reefs",1.8,125,4.97,4.66801071166992,FALSE,FALSE,FALSE,98,1,NA
+"Italy","Nisida Island","animal forests",40.8,14.2,NA,0,FALSE,FALSE,FALSE,55.5,4,NA
+"Puerto Rico","Culebra","coral reefs",18.3,-65.3,4.63,0,FALSE,FALSE,FALSE,95,2,61.92
+"Indonesia","Bali","mangroves",-8.4,114.6,6.66,5.88129806518555,FALSE,FALSE,FALSE,100,15,NA
+"Philippines","Quezon Island","coral reefs",16.2,120,6.1,0,FALSE,FALSE,FALSE,86,1,NA
+"Philippines","Quezon Island","coral reefs",16.2,120,6.1,0,FALSE,FALSE,FALSE,100,1,NA
+"Philippines","Quezon Island","coral reefs",16.2,120,6.1,0,FALSE,FALSE,FALSE,70,1,NA
+"Philippines","Quezon Island","coral reefs",16.2,120,6.1,0,FALSE,FALSE,FALSE,86,1,NA
+"Philippines","Quezon Island","coral reefs",16.2,120,6.1,0,FALSE,FALSE,FALSE,95,1,NA
+"French Polynesia","Bora Bora","coral reefs",-16.5,-151.7,0,0,TRUE,FALSE,FALSE,95,3,7200
+"Spain","Valencia","seagrasses",39.5,-0.3,6.2,6.19183301925659,FALSE,FALSE,FALSE,15,NA,200
+"USA, California","Santa Monica Bay","seagrasses",34,-118.5,NA,2.73363494873047,FALSE,FALSE,FALSE,0,NA,150
+"Italy","Miramare AMP","algal forests",45.7,13.7,NA,7.73718595504761,FALSE,FALSE,FALSE,16,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,85,5,NA
+"Philippines","Silaqui Island, Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,85,1,12
+"Philippines","Bolinao, Pangasinan","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,23.1,NA,NA
+"USA, Texas","Galveston Island","seagrasses",29.2,-95,5.57,6.25243520736694,FALSE,FALSE,FALSE,20,NA,5184
+"Australia W","Cockburn Sound","seagrasses",-32.3,115.7,3.52,0,FALSE,FALSE,FALSE,100,4,1963
+"Benin","Garn Popo lagoon","mangroves",6.3,1.9,NA,0,FALSE,FALSE,FALSE,75.7,1,NA
+"Coratia","Pula","oyster beds",44.9,14.1,NA,3.55437469482422,FALSE,FALSE,FALSE,90,417,NA
+"USA, Texas","Galveston bay","saltmarshes",29.5,-94.8,5.57,5.65803718566895,FALSE,FALSE,FALSE,100,10,2500
+"Denmark","Odense Fjord, Fyn island","seagrasses",55.5,10.5,NA,0,FALSE,FALSE,FALSE,0,NA,2880
+"The Netherlands","Oosterschelde sea inlet","seagrasses",51.6,3.9,2.68,4.83337688446045,FALSE,FALSE,FALSE,43,NA,2617
+"Japan","Ishigaki Island","coral reefs",24.4,124.2,0,0,TRUE,FALSE,FALSE,14,NA,NA
+"Italy","Apulia coast","algal forests",40.4,18.4,4.53,6.15398025512695,FALSE,FALSE,FALSE,2,NA,24400
+"Australia S","Victoria","seagrasses",-38.4,145.5,NA,3.90477395057678,FALSE,FALSE,FALSE,0,NA,135
+"Australia E","Cairns Harbor","seagrasses",-16.9,145.8,5.36,7.55256032943726,FALSE,FALSE,FALSE,70,1,NA
+"Australia E","Cairns Harbor","seagrasses",-16.9,145.8,5.36,7.55256032943726,FALSE,FALSE,FALSE,87,1,NA
+"Australia E","Cairns Harbor","seagrasses",-16.9,145.8,5.36,7.55256032943726,FALSE,FALSE,FALSE,0,NA,NA
+"Australia S","Western port bay","seagrasses",-38.4,145.2,4.62,0,FALSE,FALSE,FALSE,21.9,NA,NA
+"Australia S","Western port bay","seagrasses",-38.4,145.2,4.62,0,FALSE,FALSE,FALSE,8,NA,NA
+"Australia S","Western port bay","seagrasses",-38.4,145.2,4.62,0,FALSE,FALSE,FALSE,0,NA,NA
+"Australia W","Southern flats","seagrasses",-32.3,115.7,3.34,0,FALSE,FALSE,FALSE,23,NA,NA
+"Australia W","Southern flats","seagrasses",-32.3,115.7,3.34,0,FALSE,FALSE,FALSE,86,4,NA
+"Australia W","Woodman's Point","seagrasses",-32.1,115.8,NA,0,FALSE,FALSE,FALSE,64.1,1,NA
+"Australia W","Woodman's Point","seagrasses",-32.1,115.8,NA,0,FALSE,FALSE,FALSE,87,1,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,44,NA,NA
+"Australia W","Success Bank","seagrasses",-32,115.8,0,0,TRUE,FALSE,FALSE,89,2,NA
+"New Zealand","Manukau Harbor","seagrasses",-37,174.7,3.74,3.78090572357178,FALSE,FALSE,FALSE,0,NA,NA
+"New Zealand","Porirua Habour","seagrasses",-41.1,174.9,0,0,TRUE,FALSE,FALSE,0,NA,NA
+"New Zealand","Porirua Habour","seagrasses",-41.1,174.9,0,0,TRUE,FALSE,FALSE,0,NA,NA
+"USA, Maryland","Chesapeake Bay","seagrasses",39.1,-76.4,3.5,4.7154712677002,FALSE,FALSE,FALSE,0,NA,11616
+"Australia S","Kangaroo island","seagrasses",-35.7,137.8,2.92,2.86234378814697,FALSE,FALSE,FALSE,75,3,NA
+"Águilas, Spain","na","seagrasses",37.4,-1.6,NA,0,FALSE,FALSE,FALSE,44,NA,55
+"Spain","Granada coast","animal forests",36.7,-3.7,NA,3.62487721443176,FALSE,FALSE,FALSE,79.7,1,NA
+"India","Gulf of Mannar","seagrasses",9.3,79.2,NA,5.10858678817749,FALSE,FALSE,FALSE,32,NA,550
+"India","Gulf of Mannar","seagrasses",9.3,79.2,NA,5.10858678817749,FALSE,FALSE,FALSE,24.7,NA,550
+"India","Gulf of Mannar","seagrasses",9.3,79.2,NA,5.10858678817749,FALSE,FALSE,FALSE,24.7,NA,550
+"India","Gulf of Mannar","seagrasses",9.3,79.2,NA,5.10858678817749,FALSE,FALSE,FALSE,4.3,NA,550
+"India","Gulf of Mannar","seagrasses",9.3,79.2,NA,5.10858678817749,FALSE,FALSE,FALSE,0,NA,550
+"USA, Florida","Biscayne bay, Florida","seagrasses",25.6,-80.2,2.91,3.79995608329773,FALSE,FALSE,FALSE,100,35,1.3e+07
+"USA, Florida","Biscayne bay, Florida","seagrasses",25.6,-80.2,2.91,3.79995608329773,FALSE,FALSE,FALSE,100,35,1.3e+07
+"Jamaica","Montego bay","seagrasses",18.5,-78,7.2,4.88947629928589,FALSE,FALSE,FALSE,52,35,NA
+"Singapore","Lazarus Island","coral reefs",1.2,103.9,11.93,7.23266887664795,FALSE,FALSE,FALSE,98.5,0.8,60
+"Singapore","Lazarus Island","coral reefs",1.2,103.9,11.93,7.23266887664795,FALSE,FALSE,FALSE,89.7,0.8,60
+"Singapore","Kusu island","coral reefs",1.2,103.9,8.76,7.23266887664795,FALSE,FALSE,FALSE,63,0.8,NA
+"Singapore","Kusu island","coral reefs",1.2,103.9,8.76,7.23266887664795,FALSE,FALSE,FALSE,59,0.8,NA
+"Singapore","Kusu island","coral reefs",1.2,103.9,8.76,7.23266887664795,FALSE,FALSE,FALSE,56,0.8,NA
+"Singapore","Kusu island","coral reefs",1.2,103.9,8.76,7.23266887664795,FALSE,FALSE,FALSE,38,NA,NA
+"Singapore","Kusu island","coral reefs",1.2,103.9,8.76,7.23266887664795,FALSE,FALSE,FALSE,54,0.8,NA
+"Mexico","Laguna del Baladra, Baja California","mangroves",24.2,-110.3,5.5,0,FALSE,FALSE,FALSE,74,2,1500
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,78,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,62,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,92,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,82,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,81,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,90,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,88,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,62,1,NA
+"Mexico","Islas Marietas National Park","coral reefs",20.7,-105.6,4.25,2.20948505401611,FALSE,FALSE,FALSE,79,1,NA
+"Islas Maria","Islas Marías Biosphere Reserve","coral reefs",21.3,-106.2,2.88,2.90385818481445,FALSE,FALSE,FALSE,58,1,NA
+"Islas Maria","Islas Marías Biosphere Reserve","coral reefs",21.3,-106.2,2.88,2.90385818481445,FALSE,FALSE,FALSE,61,1,NA
+"USA, Virgin Islands","Virgin Islands","coral reefs",17.8,-64.6,NA,4.7546534538269,FALSE,FALSE,FALSE,50,2,NA
+"Spain","Juan Grande, Gran Canaria Island","seagrasses",28.1,-15.8,5.12,3.81853485107422,FALSE,FALSE,FALSE,20,NA,1.92
+"USA, Florida","Florida, Sarasota bay","seagrasses",27.4,-82.6,4.25,2.81123995780945,FALSE,FALSE,FALSE,66.7,3,48.6
+"USA, Florida","Florida, Sarasota bay","seagrasses",27.4,-82.6,4.25,2.81123995780945,FALSE,FALSE,FALSE,88.9,3,48.6
+"USA, Florida","Key Biscayne","coral reefs",25.7,-80.1,NA,6.98379421234131,FALSE,FALSE,FALSE,90,1,NA
+"USA, Florida","Miami","coral reefs",25.7,-80.1,NA,6.98379421234131,FALSE,FALSE,FALSE,93.9,1,NA
+"USA, Washington","Mission Creek","oyster beds",47.4,-122.9,NA,0,FALSE,FALSE,FALSE,0,NA,600
+"Spain","Bay of Biscay","seagrasses",43.4,-2.9,NA,0,FALSE,FALSE,FALSE,25,NA,10000
+"Indonesia","Demak district, Java","mangroves",-6.5,110.3,6.66,4.68274307250977,FALSE,FALSE,FALSE,30.3,NA,164
+"Vietnam","Kien Giang Province","mangroves",10.2,104.6,0,0,TRUE,FALSE,FALSE,38.8,NA,22000
+"Finland","Archipelago Sea","seagrasses",59.9,21.8,NA,2.49212312698364,FALSE,FALSE,FALSE,100,1,NA
+"USA, Washington","Puget Sound","seagrasses",47.2,-122.8,NA,0,FALSE,FALSE,FALSE,25,NA,NA
+"Sweden","Gullmarsfjord","seagrasses",58.3,11.5,0,0,TRUE,FALSE,FALSE,25,NA,NA
+"United Kingdom","Longoar Bay","seagrasses",51.7,-5.1,NA,5.01251077651978,FALSE,FALSE,FALSE,0,NA,NA
+"France","Marseille","seagrasses",43.3,5.3,5.95,7.57586288452148,FALSE,FALSE,FALSE,0,NA,NA
+"The Netherlands","Balgzand, Dutch Wadden Sea","seagrasses",52.9,4.2,2.68,2.55177974700928,FALSE,FALSE,FALSE,30,NA,1
+"Australia W","Carnac island","seagrasses",-32.1,115.7,4.33,4.96778154373169,FALSE,FALSE,FALSE,0,NA,NA
+"Australia W","Carnac island","seagrasses",-32.1,115.7,4.33,4.96778154373169,FALSE,FALSE,FALSE,60,1,10
+"Israel","Gulf of Aqaba","coral reefs",28.7,34.7,4.58,4.28815793991089,FALSE,FALSE,FALSE,16,NA,NA
+"Israel","Gulf of Aqaba","coral reefs",28.7,34.7,4.58,4.28815793991089,FALSE,FALSE,FALSE,100,1,NA
+"France","Revellata","seagrasses",42.6,8.7,0,3.9796359539032,TRUE,FALSE,FALSE,14,NA,NA
+"France","Revellata","seagrasses",42.6,8.7,0,3.9796359539032,TRUE,FALSE,FALSE,68,0.5,NA
+"France","Revellata","seagrasses",42.6,8.7,0,3.9796359539032,TRUE,FALSE,FALSE,84,0.5,NA
+"Australia E","Shoalwater Bayÿ","seagrasses",-32.3,115.7,5.17,0,FALSE,FALSE,FALSE,75.5,2,55
+"Australia E","Shoalwater Bayÿ","seagrasses",-32.3,115.7,5.17,0,FALSE,FALSE,FALSE,29.4,NA,55
+"Australia W","Cockburn Sound","seagrasses",-32.3,115.7,3.52,0,FALSE,FALSE,FALSE,68,6,26000
+"Spain","na","algal forests",39.9,3.9,NA,2.06419086456299,FALSE,FALSE,FALSE,100,NA,25
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,67.5,1,38
+"Philippines","Cory Sandbar, Anda,","coral reefs",16.3,120,0,0,TRUE,FALSE,FALSE,67,0.8,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,97.6,1,38
+"Philippines","Malilnep Channel, Bolinao","coral reefs",16.3,119.9,0,0,TRUE,FALSE,FALSE,51,0.8,110
+"Philippines","Malilnep Channel, Bolinao","coral reefs",16.3,119.9,0,0,TRUE,FALSE,FALSE,97,0.8,110
+"Italy","Gallinara Island and Portofino","animal forests",44,8.2,NA,5.39778137207031,FALSE,FALSE,FALSE,38.8,NA,NA
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,89,1,0.15
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,60,1,0.15
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,73,1,0.15
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,72,1,0.15
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,86,1,0.15
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,62,1,0.15
+"Greece","Vroulia Bay, NW Lipsi","seagrasses",37.3,26.7,4.53,2.36785817146301,FALSE,FALSE,FALSE,40,NA,0.15
+"USA, Florida","Florida Keys","coral reefs",25,-80.7,3.36,4.04930210113525,FALSE,FALSE,FALSE,42.45,NA,NA
+"Australia S","Holdfast bay","seagrasses",-35,138.5,5.5,6.8916015625,FALSE,FALSE,FALSE,7,NA,NA
+"Tanzania","Dar es Salaam","seagrasses",-7.1,39.5,39542,0,FALSE,FALSE,TRUE,33,NA,68.3
+"Grand Turk","Grand Turk","coral reefs",21.5,-71.1,NA,4.81249952316284,FALSE,FALSE,FALSE,60,2,550
+"Grand Turk","Grand Turk","coral reefs",21.5,-71.1,NA,4.81249952316284,FALSE,FALSE,FALSE,70,2,550
+"Australia E","Moreton bay","seagrasses",-27.2,153.3,3.52,2.05112218856812,FALSE,FALSE,FALSE,100,1,NA
+"Australia E","Botany bay","seagrasses",-34,151.2,4.53,5.87316226959229,FALSE,FALSE,FALSE,0,NA,10000
+"Chile","Bahía Chasco","algal forests",-26.3,-70.9,NA,2.62028360366821,FALSE,FALSE,FALSE,10,NA,NA
+"Chile","Bahía Chasco","algal forests",-26.3,-70.9,NA,2.62028360366821,FALSE,FALSE,FALSE,100,1,NA
+"Australia N","Davies Reef","coral reefs",-18.8,147.6,NA,1.7180722951889,FALSE,FALSE,FALSE,73.3,0.5,NA
+"USA, Florida","Biscayne National Park, Florida","coral reefs",25.5,-80.2,2.77,2.83268165588379,FALSE,FALSE,FALSE,NA,1,NA
+"USA, Louisiana","na","saltmarshes",29.2,-90.2,NA,0,FALSE,FALSE,FALSE,NA,NA,0.5
+"Thailand and Philippines","Several villages","mangroves",6.9,99.8,NA,0,FALSE,FALSE,FALSE,20,NA,NA
+"China","Wuzhizhou Island","coral reefs",18.3,110,NA,4.46477890014648,FALSE,FALSE,FALSE,94.3,1,100
+"China","Rizhao, Qingdao, and Tangshan","seagrasses",38.5,120.3,7.6,5.21927356719971,FALSE,FALSE,FALSE,8,NA,60000
+"USA, Louisiana","Port Fourchon","mangroves",29.1,-90.2,NA,4.33188056945801,FALSE,FALSE,FALSE,62.8,2,384
+"USA, Louisiana","Port Fourchon","seagrasses",29.1,-90.2,NA,4.33188056945801,FALSE,FALSE,FALSE,95,2,384
+"China","Dapeng Bay, Shenzhen","coral reefs",22.6,114.5,NA,7.56434631347656,FALSE,FALSE,FALSE,95.1,1,26700
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,35,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,22,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,6,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,60,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,100,1,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,7,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,100,2,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,0,NA,NA
+"Philippines","Bolinao","coral reefs",16.4,119.9,8.02,6.07326173782349,FALSE,FALSE,FALSE,60,1,NA
+"Thailand","Sattahip Bay","coral reefs",12.7,100.9,0,0,TRUE,FALSE,FALSE,92,0.8,NA
+"Dominican Republic","Punta cana","coral reefs",18.5,-68.3,4.57,4.61364126205444,FALSE,FALSE,FALSE,82.7,3.2,4400
+"Dominican Republic","Sousa","coral reefs",19.8,-70.5,4.84,2.92714691162109,FALSE,FALSE,FALSE,25,NA,NA
+"Dominican Republic","Boca chica","coral reefs",19.6,-69.7,4.96,4.98221874237061,FALSE,FALSE,FALSE,95,1,NA
+"Grand Turk","Grand Turk","coral reefs",21.4,-71.3,NA,4.20775508880615,FALSE,FALSE,FALSE,60,2,NA
+"Grand Turk","Grand Turk","coral reefs",21.4,-71.3,NA,4.20775508880615,FALSE,FALSE,FALSE,60,2,NA
+"Guadalupe","Grand Cul-deSac Marin","coral reefs",16.2,-61.4,8.59,5.18456315994263,FALSE,FALSE,FALSE,95,1,NA
+"Guadalupe","Grand Cul-deSac Marin","coral reefs",16.2,-61.4,8.59,5.18456315994263,FALSE,FALSE,FALSE,100,1,NA
+"Honduras","Roatan","coral reefs",16.3,-86.5,7.35,3.94402003288269,FALSE,FALSE,FALSE,9,NA,NA
+"Honduras","Roatan","coral reefs",16.3,-86.5,7.35,3.94402003288269,FALSE,FALSE,FALSE,32,NA,NA
+"Honduras","Roatan","coral reefs",16.3,-86.5,7.35,3.94402003288269,FALSE,FALSE,FALSE,41,NA,NA
+"Honduras","Guanaja","coral reefs",16.5,-85.8,4.57,4.07677936553955,FALSE,FALSE,FALSE,NA,1,NA
+"Honduras","Utila","coral reefs",16.1,-86.9,3.63,6.21459102630615,FALSE,FALSE,FALSE,70,1,NA
+"Honduras","Utila","coral reefs",16.1,-86.9,3.63,6.21459102630615,FALSE,FALSE,FALSE,72,1,NA
+"Jamaica","Montego Bay","coral reefs",18.5,-78,7.2,4.88947629928589,FALSE,FALSE,FALSE,97.5,1,NA
+"Jamaica","Oracabessa Bay","coral reefs",18.4,-77,0,0,TRUE,FALSE,FALSE,NA,1,NA
+"Mexico","Veracruz","coral reefs",19.1,-96.1,6.58,0,FALSE,FALSE,FALSE,90,1,NA
+"Mexico","Veracruz","coral reefs",19.1,-96.1,6.58,0,FALSE,FALSE,FALSE,80,1,NA
+"Mexico","Cancun, Isla Mujeres","coral reefs",21.2,-86.7,0,5.47821569442749,TRUE,FALSE,FALSE,70,1,NA
+"Puerto Rico","Culebra—Punta Soldad","coral reefs",18.3,-65.3,NA,0,FALSE,FALSE,FALSE,98,1,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,30,NA,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,74,1,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,74,1,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,87,1,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,70,1,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,97,1,NA
+"Puerto Rico","La Parguera","coral reefs",18,-67,5.26,0,FALSE,FALSE,FALSE,0,NA,NA
+"Puerto Rico","Culebra - Baia Tarja","coral reefs",18.3,-65.3,4.63,0,FALSE,FALSE,FALSE,90,1,NA
+"Puerto Rico","Culebra— Tamarindo","coral reefs",18.3,-65.3,NA,0,FALSE,FALSE,FALSE,83,1,NA
+"Puerto Rico","Culebra— Tamarindo","coral reefs",18.3,-65.3,NA,0,FALSE,FALSE,FALSE,93,1,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,NA,3,NA
+"USA, Florida","Florida Keys","coral reefs",25,-81.5,3.36,3.33793759346008,FALSE,FALSE,FALSE,20,NA,NA
+"USA, Florida","Broward County, Florida","coral reefs",26.2,-80.1,6.44,0,FALSE,FALSE,FALSE,44,NA,NA
+"USA, Florida","Broward County, Florida","coral reefs",26.2,-80.1,6.44,0,FALSE,FALSE,FALSE,88,0.8,NA
+"USA, Florida","Biscayne National Park, Florida","coral reefs",25.5,-80.2,2.77,2.83268165588379,FALSE,FALSE,FALSE,0,NA,NA
+"USA, Florida","Biscayne National Park, Florida","coral reefs",25.5,-80.2,2.77,2.83268165588379,FALSE,FALSE,FALSE,83,1,NA
+"USA, Florida","Biscayne","coral reefs",25.7,-80.2,NA,6.04284048080444,FALSE,FALSE,FALSE,100,10,NA
+"Niger","Bodo creek","mangroves",4.3,7.1,8.75,7.02972412109375,FALSE,FALSE,FALSE,12,NA,3496
+"Niger","Bodo creek","mangroves",4.3,7.1,8.75,7.02972412109375,FALSE,FALSE,FALSE,72,3,3496
+"USA, New York","Jamaica bay, New York city","oyster beds",40.6,-73.9,0,0,TRUE,FALSE,FALSE,20,NA,NA
+"USA, New York","Jamaica bay, New York city","oyster beds",40.6,-73.9,0,0,TRUE,FALSE,FALSE,100,1,NA
+"USA, California","Tidal Linkage","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,93,2,7000
+"USA, California","Friendship Marsh","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,10,NA,80000
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,80,1,8300
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,75.9,1,8300
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,51.9,1,8300
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,21.3,NA,8300
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,22.2,NA,8300
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,7.4,NA,8300
+"USA, California","Tijuana Estuary","saltmarshes",32.6,-117.1,7.74,0,FALSE,FALSE,FALSE,75.9,1,8300
+"China","Shandong Peninsula","seagrasses",37.3,122.6,NA,3.56574702262878,FALSE,FALSE,FALSE,65,1,1
+"China","na","seagrasses",37.4,122.6,NA,0,FALSE,FALSE,FALSE,100,1,NA
+"China","Hainan Province","coral reefs",19.2,110.8,NA,4.95173025131226,FALSE,FALSE,FALSE,45.5,NA,600
+"China","Huiquan Bay, Qingdao","seagrasses",36,120.4,7.6,7.49778509140015,FALSE,FALSE,FALSE,95,2,1700
+"China","Huiquan Bay, Qingdao","seagrasses",36,120.4,7.6,7.49778509140015,FALSE,FALSE,FALSE,95,2,1700
+"USA, California","San Francisco bay","seagrasses",37.8,-122.4,5.35,0,FALSE,FALSE,FALSE,30,NA,NA
